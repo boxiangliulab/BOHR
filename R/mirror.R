@@ -14,7 +14,7 @@ id_order <- function(ids) {
 #' pairs so that [bohr_cis()] can count each event once.
 #'
 #' Following the BOHR paper (rules of `mirror_pairs.R` in the analysis code;
-#' SI Section 2), for each group with exactly two features among the rows of
+#' Supplemental methods Section 2), for each group with exactly two features among the rows of
 #' `phenotype`, using the samples where both are observed:
 #' \describe{
 #'   \item{`boundary_exact`}{One feature is at 0 exactly when the other is at
@@ -68,7 +68,7 @@ id_order <- function(ids) {
 #'   choose the canonical member (higher wins). Defaults to the row means of
 #'   `phenotype`.
 #' @param tol Tolerance of \eqn{y_1 + y_2 = 1} on the intermediate samples of an
-#'   `interior_exact` pair. Default 1e-6 (SI Section 2).
+#'   `interior_exact` pair. Default 1e-6 (Supplemental methods Section 2).
 #' @return A data frame with one row per group that has exactly two features:
 #'   `group`, `feature_1` and `feature_2` (ordered by identifier number),
 #'   `n_samples` (samples where both are observed), `boundary_exact`,
@@ -130,7 +130,7 @@ pair_table <- function(phenotype, gene, major_score, tol = 1e-6, genes = NULL) {
 
 ## Mirror pairs of one tissue, for bohr_cis() and bohr_trait() (one rule for both, stage 3b-1). A group's features are counted
 ## over the features with at least one value in the tissue's samples ("the gene's only two promoters in that tissue's data",
-## SI Section 2), so a matrix that is the union of tissue-specific feature sets gives each tissue its own pairs. phenotype:
+## Supplemental methods Section 2), so a matrix that is the union of tissue-specific feature sets gives each tissue its own pairs. phenotype:
 ## features x the tissue's samples; gene: per row (NA = no group); genes: optional groups to pair (bohr_cis(chromosomes = )).
 ## Returns has (per row), n_prom_gene (per row; NA without a group or without values), pairs (pair_table) and flags.
 tissue_mirror <- function(phenotype, gene, major_score, tol, mirror = TRUE, genes = NULL) {

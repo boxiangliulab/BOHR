@@ -61,10 +61,10 @@ binary and any other continuous.}
 
 \item{min_group}{A binary trait needs at least this many donors in each
 group, overall and among a feature's samples, and for the mu test among
-its intermediate samples. Default 5 (SI Section 6).}
+its intermediate samples. Default 5 (Supplemental methods Section 6).}
 
 \item{min_level_count}{Levels of a categorical covariate with fewer donors
-than this are merged into the most common level. Default 10 (SI Section
+than this are merged into the most common level. Default 10 (Supplemental methods Section
 6, the Hardy scale).}
 
 \item{min_donors}{Units of a tissue and trait with fewer donors are not
@@ -79,7 +79,7 @@ at 0 (at 1) lies in this range, ends included. Default \code{c(0.10, 0.90)}
 
 \item{exclude_separated}{Exclude p0 and p1 units whose boundary part is
 completely separated by the covariates from the correction. Default
-\code{TRUE} (Methods Section 6; SI Section 6).}
+\code{TRUE} (Methods Section 6; Supplemental methods Section 6).}
 
 \item{fdr}{q-value threshold of \code{significant}. Default 0.05 (Methods
 Section 6).}
@@ -94,7 +94,7 @@ boundary events: a numeric matrix (features x samples, the layout of
 \code{phenotype}) or a TSV path, with no missing values on the donors used.}
 
 \item{abs_z}{A promoter's absolute activity changes when \eqn{|z| \ge}
-\code{abs_z}. Default 1.96 (SI Section 2).}
+\code{abs_z}. Default 1.96 (Supplemental methods Section 2).}
 
 \item{control}{Fitting rules and optimiser settings, \code{\link[=bohr_control]{bohr_control()}}.}
 
@@ -128,7 +128,7 @@ Tests every feature (for example every promoter's relative activity) for
 association with one or more donor traits in each tissue, with the model
 and tests of \code{\link[=bohr_test]{bohr_test()}}, and controls the false-discovery rate within
 each tissue, trait and component, following the trait analysis of the
-BOHR paper (Methods Section 6; SI Section 6).
+BOHR paper (Methods Section 6; Supplemental methods Section 6).
 }
 \details{
 For each tissue and trait:
@@ -150,7 +150,7 @@ the contrast is the lower value to the higher (0 to 1; for a two-level
 factor, the first level to the second); a continuous trait so that the
 contrast is the donors' mean to one standard deviation above it.
 \item \strong{Tests.} Each feature is fitted and tested as in \code{\link[=bohr_fit]{bohr_fit()}} and
-\code{\link[=bohr_test]{bohr_test()}}, with the fitting rules of \code{control} (SI Section 2): mu
+\code{\link[=bohr_test]{bohr_test()}}, with the fitting rules of \code{control} (Supplemental methods Section 2): mu
 with the F-corrected likelihood-ratio test, p0 and p1 with the
 Firth-penalised likelihood-ratio test. For a binary trait, a feature
 needs at least \code{min_group} donors in each group among its samples, and
@@ -173,7 +173,7 @@ part is not completely separated by the covariates
 component; \code{significant} is q at most \code{fdr}.
 \item \strong{Labels of exact-pair boundary events.} With \code{absolute}, each
 significant p0 unit of a \code{boundary_exact} pair is labelled by absolute
-activity (SI Section 2): the absolute activity of each promoter of the
+activity (Supplemental methods Section 2): the absolute activity of each promoter of the
 pair is regressed (least squares) on the coded trait and the covariates,
 over the donors; a promoter changes when \eqn{|z| \ge} \code{abs_z}. When
 only the other promoter changes, the event is reported as p1 at that

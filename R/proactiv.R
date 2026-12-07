@@ -1,7 +1,7 @@
 ## proActiv adapter (layer 3): from_proactiv() reads proActiv results, relative_activity() computes the relative activity
 ## over a gene's external promoters and applies the paper's promoter filter.
 ##
-## Follows code/promoter_quantification/0103_proActiv_data_process_tissue.R of the paper (md5 6fe1bc29...; SI Section 1,
+## Follows code/promoter_quantification/0103_proActiv_data_process_tissue.R of the paper (md5 6fe1bc29...; Supplemental methods Section 1,
 ## code map rows S1.3-S1.4): proActiv classes (column "<condition>.class"; complete in every condition and not "Inactive" in
 ## at least one) select the active promoters (:96-98); promoters of genes with one annotated promoter go (:105-111); in each
 ## tissue the share of samples with a relative activity above 0, the share of missing values and the mean relative activity
@@ -194,7 +194,7 @@ any_group <- function(R, groups, stat, keep) {
 #' Computes the relative activity of each external promoter, its absolute
 #' activity over the sum of the absolute activities of all external promoters
 #' of its gene, and, with `filter = TRUE`, keeps the promoters that pass the
-#' paper's filter (SI Section 1).
+#' paper's filter (Supplemental methods Section 1).
 #'
 #' **Relative activity.** The denominator is the sum over all external
 #' promoters of the gene, fixed before any promoter is filtered, so a

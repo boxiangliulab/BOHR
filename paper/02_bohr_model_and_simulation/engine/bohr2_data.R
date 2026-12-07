@@ -106,7 +106,7 @@ build_tissue <- function(tissue, k_now, act_all, pcs, info) {
 }
 
 ## ---- permutation maps --------------------------------------------------------------------------
-## arm "real" = identity; "perm0" = the published Fig 2e map; "perm1"/"perm2" = rep maps.
+## arm "real" = identity; "perm0" = the published Figure 2E map; "perm1"/"perm2" = rep maps.
 ## Every map actually used is stored in rerun_v2/perm_maps (prep_pilot.R copies or draws them).
 map_file <- function(tissue, arm) file.path(PATHS$maps, sprintf("%s.%s.perm_map.tsv", tissue, arm))
 arm_view <- function(td, arm) {

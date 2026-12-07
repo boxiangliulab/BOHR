@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-### prepare_panel_e_classes.R: the Fig. 2E and Fig. 2F results (Source Data) for the final rules
+### prepare_panel_e_classes.R: the Figure 2E and Figure 2F results (source data) for the final rules
 ### (r5e80), 50 GTEx tissues, units = class_calib.R UNIT_MODE merge_all.
 ###   E  BOHR's discoveries by the part of its model that is significant, against QTLtools raw and rank-normal first (no fill), BH 5% within tissue:
 ###      only μ / only 0/1 = the component's own test (BH 5% over all component tests of the tissue); μ and 0/1 also takes the units with no passing

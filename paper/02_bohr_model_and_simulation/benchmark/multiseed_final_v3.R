@@ -1,12 +1,12 @@
 #!/usr/bin/env Rscript
-### Supplementary per-seed and pooled permuted-null QQ with the FINAL Fig 2 statistics. BOHR = Simes (or Fisher, see COMBINE) over the
-### SNP's existing tests (mu F-corrected LRT, p0 / p1 Firth), the rule of Fig 2a-c and Fig 2e; comparator = the version's
+### Supplemental per-seed and pooled permuted-null QQ with the FINAL Figure 2 statistics. BOHR = Simes (or Fisher, see COMBINE) over the
+### SNP's existing tests (mu F-corrected LRT, p0 / p1 Firth), the rule of Figures 2A–2C and Figure 2E; comparator = the version's
 ### QTLtools mode (vsRaw: raw; vsRINTfirst: RINT-first). Five independent sets of 1,000 pre-drawn permutations per unit:
 ###   seed 1 = base 20261001 (the figure), 2 = 20262025, 3 = 20282025, 4 = 20292025, 5 = 20302025.
 ### Same calibration units as the figure (n_mid >= 5; raw RNA-seq exact mirror pairs counted once); DATASET env MS_DATASET.
 ### Framework display names: "Method 1" = direct activity simulation, "Method 2" = raw RNA-seq
 ### simulation; the data keep the keys M1 / M2.
-### The seed figures are NOT in the supplement; they are kept as a reserve. The tables feed Supplementary Table 2b.
+### The seed figures are NOT in the supplement; they are kept as a reserve. The tables feed Table S2B.
 ### Outputs per comparator version (supplementary_v3_<DS>/seed_reserve_S9/<suf>/):
 ###   S9a_perseed_calibration_direct_activity.*  per-seed QQ, direct activity simulation (rows: BOHR, comparator; columns: seeds)
 ###   S9b_perseed_calibration_raw_rnaseq.*       per-seed QQ, raw RNA-seq simulation

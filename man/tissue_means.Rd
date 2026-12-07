@@ -27,13 +27,13 @@ tissue of each sample: a vector with one label per column of \code{phenotype}
 TSV file) with columns \code{sample} and \code{tissue}, as in \code{\link[=bohr_cis]{bohr_cis()}}.}
 
 \item{min_samples}{A feature gets no mean in a tissue with fewer values
-than this. Default 10 (SI Section 6).}
+than this. Default 10 (Supplemental methods Section 6).}
 
 \item{max_boundary}{The sample mean is used when the share of 0s, or of 1s,
-is at least this. Default 0.90 (SI Section 6).}
+is at least this. Default 0.90 (Supplemental methods Section 6).}
 
 \item{min_sd}{The sample mean is used when the standard deviation is this
-or less. Default 0.05 (SI Section 6).}
+or less. Default 0.05 (Supplemental methods Section 6).}
 
 \item{control}{\code{\link[=bohr_control]{bohr_control()}}; only \code{maxit} (Newton steps of each fit) is
 used.}
@@ -59,7 +59,7 @@ each tissue by one mean, the input of tissue-specificity methods such as
 ROKU (package TCC). The mean is the overall mean
 \eqn{\mu (1 - p_0 - p_1) + p_1} of an intercept-only zero-and-one-inflated
 beta fit, or the sample mean where such a fit is not useful, as in the
-tissue-specificity analysis of the BOHR paper (SI Section 6).
+tissue-specificity analysis of the BOHR paper (Supplemental methods Section 6).
 }
 \details{
 For each feature and tissue, over the samples with a value:

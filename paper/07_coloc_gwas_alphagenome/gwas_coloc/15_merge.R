@@ -3,7 +3,7 @@
 # threshold tier.
 # - Pair level (every candidate pair, every tier): results/coloc_ldwin_pairs.rds.
 # - Signal x trait level, per tier T (pairs with GWAS lead P < T): the best tested pair (max PP.H4; ties -> smaller lead P),
-#   as Figure 4's eQTL side takes the best call over a signal's pairs (kept consistent with Fig 4). The p12 = 5e-6
+#   as Figure 4's eQTL side takes the best call over a signal's pairs (kept consistent with Figure 4). The p12 = 5e-6
 #   sensitivity column is the max over the same tested pairs. Columns of the main run's master are kept, so the existing
 #   Figure 6 / supplementary scripts can read it, plus n_pairs_candidate, n_pairs_tested and the best pair's locus and
 #   windows.

@@ -51,7 +51,7 @@ for (i in seq_along(TIS)) { t <- TIS[i]; k <- best[tissue == t, peer]
                pcs = pcs[U, , drop = FALSE], peer = peer[U, , drop = FALSE],
                info = info[colnames(A), c("seqnames", "start", "geneId"), drop = FALSE])
     saveRDS(td, file.path(OUTW, def, paste0(t, ".rds")))
-    ## permutation map (perm0): pilot definition reuses the published Fig 2e map; freeze draws a new one
+    ## permutation map (perm0): pilot definition reuses the published Figure 2E map; freeze draws a new one
     mf <- file.path(OUTM, def, paste0(t, ".perm0.perm_map.tsv"))
     if (!file.exists(mf)) {
       if (def == "pilot") { m <- fread(file.path(QLCP, paste0(t, ".perm_map.tsv")))

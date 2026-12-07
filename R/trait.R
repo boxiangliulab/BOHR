@@ -127,7 +127,7 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #' association with one or more donor traits in each tissue, with the model
 #' and tests of [bohr_test()], and controls the false-discovery rate within
 #' each tissue, trait and component, following the trait analysis of the
-#' BOHR paper (Methods Section 6; SI Section 6).
+#' BOHR paper (Methods Section 6; Supplemental methods Section 6).
 #'
 #' For each tissue and trait:
 #' \enumerate{
@@ -148,7 +148,7 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #'     factor, the first level to the second); a continuous trait so that the
 #'     contrast is the donors' mean to one standard deviation above it.
 #'   \item **Tests.** Each feature is fitted and tested as in [bohr_fit()] and
-#'     [bohr_test()], with the fitting rules of `control` (SI Section 2): mu
+#'     [bohr_test()], with the fitting rules of `control` (Supplemental methods Section 2): mu
 #'     with the F-corrected likelihood-ratio test, p0 and p1 with the
 #'     Firth-penalised likelihood-ratio test. For a binary trait, a feature
 #'     needs at least `min_group` donors in each group among its samples, and
@@ -171,7 +171,7 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #'     component; `significant` is q at most `fdr`.
 #'   \item **Labels of exact-pair boundary events.** With `absolute`, each
 #'     significant p0 unit of a `boundary_exact` pair is labelled by absolute
-#'     activity (SI Section 2): the absolute activity of each promoter of the
+#'     activity (Supplemental methods Section 2): the absolute activity of each promoter of the
 #'     pair is regressed (least squares) on the coded trait and the covariates,
 #'     over the donors; a promoter changes when \eqn{|z| \ge} `abs_z`. When
 #'     only the other promoter changes, the event is reported as p1 at that
@@ -220,9 +220,9 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #'   binary and any other continuous.
 #' @param min_group A binary trait needs at least this many donors in each
 #'   group, overall and among a feature's samples, and for the mu test among
-#'   its intermediate samples. Default 5 (SI Section 6).
+#'   its intermediate samples. Default 5 (Supplemental methods Section 6).
 #' @param min_level_count Levels of a categorical covariate with fewer donors
-#'   than this are merged into the most common level. Default 10 (SI Section
+#'   than this are merged into the most common level. Default 10 (Supplemental methods Section
 #'   6, the Hardy scale).
 #' @param min_donors Units of a tissue and trait with fewer donors are not
 #'   eligible. Default 50 (Methods Section 6).
@@ -233,7 +233,7 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #'   (Methods Section 2).
 #' @param exclude_separated Exclude p0 and p1 units whose boundary part is
 #'   completely separated by the covariates from the correction. Default
-#'   `TRUE` (Methods Section 6; SI Section 6).
+#'   `TRUE` (Methods Section 6; Supplemental methods Section 6).
 #' @param fdr q-value threshold of `significant`. Default 0.05 (Methods
 #'   Section 6).
 #' @param mirror,mirror_tol,major_score The exact-mirror-pair rule, as in
@@ -244,7 +244,7 @@ trait_feature <- function(p, gene, yv, C_all, gp, binary, min_group, control) {
 #'   boundary events: a numeric matrix (features x samples, the layout of
 #'   `phenotype`) or a TSV path, with no missing values on the donors used.
 #' @param abs_z A promoter's absolute activity changes when \eqn{|z| \ge}
-#'   `abs_z`. Default 1.96 (SI Section 2).
+#'   `abs_z`. Default 1.96 (Supplemental methods Section 2).
 #' @param control Fitting rules and optimiser settings, [bohr_control()].
 #' @param ncores Number of cores (forked processes; 1 on Windows).
 #' @param out_dir Optional folder; when given, the tables `results`,

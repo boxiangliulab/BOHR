@@ -76,7 +76,7 @@ with at least \code{min_promoters} of them (\code{genes_multi}).}
 Computes the relative activity of each external promoter, its absolute
 activity over the sum of the absolute activities of all external promoters
 of its gene, and, with \code{filter = TRUE}, keeps the promoters that pass the
-paper's filter (SI Section 1).
+paper's filter (Supplemental methods Section 1).
 }
 \details{
 \strong{Relative activity.} The denominator is the sum over all external

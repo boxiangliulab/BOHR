@@ -16,7 +16,7 @@ when \code{log = TRUE}. Missing values are ignored; with \code{log = TRUE}, so a
 
 \item{cap}{Cap each P value at \eqn{1 - 1/M} (\eqn{M} = number of P values)
 before combining. Default \code{TRUE}, as in the paper's analysis code (not
-stated in the Methods or SI).}
+stated in the Methods or Supplemental methods).}
 }
 \value{
 The combined P value (not logged); \code{NA} when no P value is usable,

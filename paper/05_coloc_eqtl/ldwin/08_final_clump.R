@@ -7,7 +7,7 @@
 ##   non-eGene signals: the gene has no significant eQTL variant, so its one lead is the GTEx top variant (the LD-window
 ##     run of step 7, coloc_eqtl_signals.tsv.gz).
 ## Gene x tissue: the rule of 07_merge_classify.R; a different locus counts as distinct.
-## Output: results/coloc_eqtl_ldwin/final_clump/ (signals, flags for Figure 6 S8d, gene x tissue, Fig. 4e tables,
+## Output: results/coloc_eqtl_ldwin/final_clump/ (signals, flags for Figure 6 S8d, gene x tissue, Figure 4E tables,
 ## comparisons with the +-200 kb run and with the GTEx-top-only LD-window run).
 suppressPackageStartupMessages(library(data.table))
 O  <- "/projects/group/bliu/e1327989/GTEx/QTL_figure/rerun_v2/results/coloc_eqtl_ldwin"
@@ -94,7 +94,7 @@ FL <- merge(F, G[, .(tissue, gene_base, gene_class_fig4e = as.character(fig4e), 
 FL[, `:=`(puqtl_specific_H1 = call == "puQTL-specific (H1)", different_locus = call == DLS)]
 setcolorder(FL, c(front, setdiff(names(FL), front))); setorder(FL, tissue, promoter, type, k)
 fwrite(FL[, !"cc"], file.path(FO, "coloc_eqtl_signals_flags.tsv.gz"), sep = "\t")
-## Fig. 4e tables
+## Figure 4E tables
 CT <- Reduce(function(a, b) merge(a, b, by = "class", all = TRUE), list(G[, .(N_200kb = .N), by = .(class = fig4e_200kb)],
   G[, .(N_ldwin_top = .N), by = .(class = fig4e_ldwin_top)], G[, .(N_final_clump = .N), by = .(class = fig4e)]))
 CT <- CT[order(factor(class, levels = F4))]; CT[, pct_final_clump := round(100 * N_final_clump / sum(N_final_clump), 1)]

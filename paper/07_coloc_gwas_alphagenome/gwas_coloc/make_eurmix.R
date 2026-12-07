@@ -1,4 +1,4 @@
-## Ancestry-matched LD for the GWAS loci: European and mostly European GWAS (Supplementary Table 7a, ancestry_group
+## Ancestry-matched LD for the GWAS loci: European and mostly European GWAS (Table S7A, ancestry_group
 ## European / Multi-ancestry) take the European-donor clumping (clump_EUR, 799 donors); East Asian GWAS keep the 943-donor
 ## clumping (clump_ALL, byte-identical to the NSCC outputs of the earlier run). A lead monomorphic in the 799 European donors has no PLINK r2 row:
 ## it is kept as a lead with no partners (step 12 then uses lead +- 50 kb), recorded as n_partners = 0 and pos from its ID.

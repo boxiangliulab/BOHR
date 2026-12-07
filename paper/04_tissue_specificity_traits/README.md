@@ -1,10 +1,10 @@
 # Tissue specificity and donor traits
 
-**Methods §6; Supplementary Methods §6.** Tissue-specific promoters: one representative mean per promoter and tissue
+**Methods §6; Supplemental methods §6.** Tissue-specific promoters: one representative mean per promoter and tissue
 over the GTEx v11 analysis-freeze samples of the genotyped donors (`BOHR::tissue_means()`), ROKU calls in 56 tissues, and
-an effect filter of 0.10 (Fig. 3A,B, Extended Data Fig. 3A, Supplementary Tables 3g,h). Donor traits: BOHR tests of μ, p0
-and p1 against 20 donor traits in each tissue, with simulated and permuted arms for calibration (Fig. 3C–F, Extended Data
-Fig. 3B, Supplementary Tables 3b–f).
+an effect filter of 0.10 (Figures 3A, 3B, and S3A, Tables S3G and S3H). Donor traits: BOHR tests of μ, p0
+and p1 against 20 donor traits in each tissue, with simulated and permuted arms for calibration (Figures 3C–3F and
+S3B; Tables S3B–S3F).
 
 **Run order, tissue specificity.** One script, `tissue_specificity/roku_freeze51.R`, computes the tissue means, the ROKU
 calls and the 0.10 filter. It makes four runs: `freeze56` (the paper's calls: analysis-freeze samples, 56 tissues),

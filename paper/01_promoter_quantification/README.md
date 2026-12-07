@@ -1,7 +1,7 @@
 # Promoter quantification and filtering
 
-**Methods §1; Supplementary Methods §1.** Junction reads give each promoter's activity in every sample (proActiv), and
-the promoters analysed are the external promoters that pass the filter of Supplementary Methods §1: 92,557 external
+**Methods §1; Supplemental methods §1.** Junction reads give each promoter's activity in every sample (proActiv), and
+the promoters analysed are the external promoters that pass the filter of Supplemental methods §1: 92,557 external
 promoters in 52,037 genes come down to 22,939 promoters in 9,371 genes.
 
 **Run order.** The final run used every junction of the GTEx v11 STAR junction tables, with no minimum read count:
@@ -12,7 +12,7 @@ later steps read, and the PEER input). `run_proActiv_arm.R` repeats the proActiv
 with the same GENCODE v47 annotation, samples, tissue labels and sample order; it reads the sample table
 `att_sample.info.RData` that 0102 wrote. The proActiv loop of 0102 itself read junction files with at least five uniquely
 mapped reads and is not part of the final run. `release_comparison/` builds the GENCODE v19 and v26 annotations and
-compares the promoter catalogues of GTEx releases (Fig. 1A,B counts; not repeated for the final run). Its GTEx v8 input
+compares the promoter catalogues of GTEx releases (Figures 1A and 1B counts; not repeated for the final run). Its GTEx v8 input
 was made by `0101_transform.sh` (v8 junction counts to SJ.out.tab files) and `0101_junction_filter.sh` (junctions with at
 least five uniquely mapped reads); the v11 junction tables are GTEx's own STAR files and pass through neither script.
 
@@ -55,4 +55,4 @@ once by the first lines of a separate junction-count script that is not included
 |---|---|---|
 | `release_comparison/0102_run_proActiv_v6.R` | Builds the GENCODE v19 promoter annotation for GTEx v6p (lines 20-23); its proActiv loop runs Whole Blood only. | GENCODE v19 GTF, GTEx v7 sample attributes, v6 filtered junctions → promoterAnnotation.gencode.v19.RData, att_sample_info_v6.RData, one proActiv rds |
 | `release_comparison/run_proActiv_tissue.R` | Builds the GENCODE v26 promoter annotation for GTEx v8 (lines 12-15) and runs proActiv per v8 tissue. | GENCODE v26 GTF, GTEx v8 sample attributes, v8 filtered junctions → att_sample.info.RData, proActiv_<tissue>_n<N>.rds |
-| `release_comparison/version_comparison_analysis.R` | Compares proActiv promoter annotations across GTEx releases; its Plot 8 and Plot 9C hold the Fig. 1A,B counts. | GTEx_promoter.csv, Promoter_info_all_v{7,8,10,11}.RData → Fig1-Fig9 comparison plots (PDF, PNG) |
+| `release_comparison/version_comparison_analysis.R` | Compares proActiv promoter annotations across GTEx releases; its Plot 8 and Plot 9C hold the Figures 1A and 1B counts. | GTEx_promoter.csv, Promoter_info_all_v{7,8,10,11}.RData → Fig1-Fig9 comparison plots (PDF, PNG) |

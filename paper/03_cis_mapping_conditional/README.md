@@ -1,6 +1,6 @@
 # cis mapping, comparison with QTLtools and independent signals
 
-**Methods §4, §5 and §7; Supplementary Methods §4, §5 and §7.** For each of 50 tissues: inputs (one sample per donor,
+**Methods §4, §5 and §7; Supplemental methods §4, §5 and §7.** For each of 50 tissues: inputs (one sample per donor,
 five genotype PCs, PEER factors capped by sample size), a per-SNP BOHR scan of every promoter within 500 kb (μ, p0, p1),
 units (promoter × component) with window P values combined by ACAT, estimability and mirror rules, BH per tissue, then
 forward conditional selection with a backward step. The final run gives 28,302 puQTLs with 30,043 independent signals.
@@ -41,16 +41,16 @@ between 0 and 1; p0 and p1: a boundary share of 10–90%) are unchanged.
    v3m) → `merge_conditional_v3c.R` with the labels (the signal table). Then the per-signal tables read downstream (delivery
    v6): `fig5_delivery_v4.R`, `fig5_proxies.R`, `fig5_pertype.R`, `fig5_pe_moments_v6.R`, `crosstype_conditional_v6.R`,
    `crosstype_conditional_v6x.R`, `fig5_signals_partner.R`; and `fig5_delivery_v7.R`, which marks each puQTL's lead signal
-   (the first signal kept after the backward step) for Fig. 4 and Supplementary Tables 4–5.
+   (the first signal kept after the backward step) for Figure 4 and Tables S4–S5.
 5. `ld/`: `ld_tool.R` (the LD standard: PLINK 1.9 r on each tissue's donors) and `ld_v3.R` (donor lists, signal LD).
-6. `qtltools_comparison/` (Fig. 2E and 2F; Supplementary Tables 2d and 2e): on the final run's root, `make_freeze_beds.R`,
+6. `qtltools_comparison/` (Figures 2E and 2F; Tables S2D and S2E): on the final run's root, `make_freeze_beds.R`,
    QTLtools v1.2 `cis --permute 1000` (raw, rank-normal first, `--normal`) on every tissue and arm, and
    `fig2e_deliver_freeze_v3m_pairs.R`, which forms the comparison units; `fig2e_r5e80_units.R` keeps the units that pass the
    final promoter rules. QTLtools was then run again on the promoter–variant pairs that BOHR tested (`make_site_lists.R`,
    `exact_qtltools.R`, `keep_qtltools.R`, `pairs_qtltools.R`, `fill_qtltools.R`); the no-fill tables, in which the donors
-   without a value are left out, are the QTLtools results of Fig. 2E. `class_calib.R` (`UNIT_MODE=merge_all`),
+   without a value are left out, are the QTLtools results of Figure 2E. `class_calib.R` (`UNIT_MODE=merge_all`),
    `dd2_arms_units.R`, `dd11_fisher_rules.R` (`PART=sidak`) and `prepare_panel_e_classes.R` (`PART=sidak`) give BOHR's calls
-   by rule BF, the classes of Fig. 2E, and the permuted calls and chance range of Fig. 2F. The perm1 and perm2 maps were
+   by rule BF, the classes of Figure 2E, and the permuted calls and chance range of Figure 2F. The perm1 and perm2 maps were
    drawn by `make_perm_maps_freeze_extra.R` in the earlier run and reused.
 
 **Paths and roots.** The scripts keep the paths of the earlier run. The final run used copies in which only the folder
@@ -143,13 +143,13 @@ with this pipeline (repository `workflow/parity/`, scripts 01–06). The package
 | `conditional/run_conditional_v3m.R` | Runs forward conditional selection and leave-one-out scans for the listed units, per tissue and chromosome. | work/cond_v3m/units_to_run.tsv, final_nogate_v3m, results/final, work/final → results/conditional_v3m/<def>/<T>/real/<chr>.rds |
 | `conditional/merge_conditional_v3m.R` | Merges the forward runs, recomputes the backward step and writes the signal tables. | results/conditional_v3m, results/conditional_final_v3 (stub), final_nogate_v3m → results/conditional_final_v3m/freeze_real_*.tsv.gz, loo/ |
 | `conditional/merge_conditional_v3c.R` | Applies the saved mirror labels to the signal tables (and replaces re-run units, none in the final run), giving the 30,043 independent signals. | conditional_final_v3m, conditional_v3c, labels (env LABELS) → results/conditional_final_v3c/{freeze_real_units,signals,rounds}.tsv.gz, loo/ |
-| `conditional/fig5_delivery_v4.R` | Builds the per-signal table (signals.tsv.gz) that the Figure 4 data builders and Supplementary Tables 4-5 read. | env COND_FINAL, UNITS_DIR, FIG5_OUT; work/final, results/final → <FIG5_OUT>/{units,signals,genotype_pheno,crosstype_ld,boundary_only_partner_pheno}.tsv.gz |
+| `conditional/fig5_delivery_v4.R` | Builds the per-signal table (signals.tsv.gz) that the Figure 4 data builders and Tables S4–S5 read. | env COND_FINAL, UNITS_DIR, FIG5_OUT; work/final, results/final → <FIG5_OUT>/{units,signals,genotype_pheno,crosstype_ld,boundary_only_partner_pheno}.tsv.gz |
 | `conditional/fig5_proxies.R` | Per-genotype phenotype at the LD proxies (r2 >= 0.8, PLINK rule) of every signal, for the per-signal tables read by the major/minor analysis. | <FIG5_OUT>/signals.tsv.gz, work/final, v9 VCF → <FIG5_OUT>/genotype_pheno_proxies.tsv.gz |
 | `conditional/fig5_pertype.R` | Per-component marginal statistics (mu, p0, p1) at every signal SNP and LD proxy, looked up from the main-run SNP tables. | <FIG5_OUT> signals and proxies, results/{final,final_muF,final_firth_addon} → <FIG5_OUT>/{signals,proxies}_pertype.tsv.gz, boundary_only_partner_pheno_proxies.tsv.gz |
 | `conditional/fig5_pe_moments_v6.R` | Probability-scale effects (dosage 0 to 2, delta-method SEs; engine/pe_delta.R) and interior-only moments by genotype for every signal. | <FIG5_OUT> signals, work/final, results/final → <FIG5_OUT> effect and moment tables |
 | `conditional/crosstype_conditional_v6.R` | Conditional cross-type tests for pairs of mu and boundary signals of the same promoter (the pair table that 71_A1_location.R reads). | <FIG5_OUT> signals and crosstype_ld, work/crosstype_pair_ids_v1.tsv (IDs) → <FIG5_OUT>/crosstype_conditional_{snps,pairs}.tsv.gz |
 | `conditional/crosstype_conditional_v6x.R` | The same tests for cross-member pairs of exact mirror pairs (mu of one promoter x p0 of its partner), and the joined pair table crosstype_conditional_pairs_all. | <FIG5_OUT> tables, results/fig5_delivery_v3/crosstype_conditional_pairs.tsv.gz (IDs) → <FIG5_OUT>/crosstype_conditional_crossmember_*.tsv.gz, crosstype_conditional_pairs_all.tsv.gz |
-| `conditional/fig5_signals_partner.R` | Adds SNP position, TSS, strand and mirror-pair columns per signal (signals_partner.tsv.gz) for Fig. 4C and Supplementary Tables 4-5. | <FIG5_OUT>/signals.tsv.gz, mirror_v3 promoter_flags (env FLAGS), v11 Promoter_info_filter_5.txt → <FIG5_OUT>/signals_partner.tsv.gz |
+| `conditional/fig5_signals_partner.R` | Adds SNP position, TSS, strand and mirror-pair columns per signal (signals_partner.tsv.gz) for Figure 4C and Tables S4–S5. | <FIG5_OUT>/signals.tsv.gz, mirror_v3 promoter_flags (env FLAGS), v11 Promoter_info_filter_5.txt → <FIG5_OUT>/signals_partner.tsv.gz |
 | `conditional/fig5_delivery_v7.R` | Marks each puQTL's lead signal (the first signal kept after the backward step) and its marginal P; delivery v7 = delivery v6 plus these two columns. | results/fig5_delivery_v6 → results/fig5_delivery_v7/ (signals.tsv.gz with lead, lead_logp_marginal; other files copied), lead_changes_v6_to_v7.tsv |
 
 ## ld/
@@ -157,7 +157,7 @@ with this pipeline (repository `workflow/parity/`, scripts 01–06). The package
 | file | what it does | inputs → outputs |
 |---|---|---|
 | `ld/ld_tool.R` | Defines the shared LD standard (PLINK 1.9 signed r on tissue donors) as an R library and command-line tool. | library/CLI: (tissue, snp_a, snp_b) table, v9 VCF, results/ld_v3/donors → r, r2, n_pair per pair |
-| `ld/ld_v3.R` | Writes each tissue's freeze donor list (eQTL N, donors of Fig. 4B and Supplementary Table 4a, PLINK keep lists) and signal LD tables. | work/final/freeze/<T>.rds, fig5_delivery_v6 signals, v9 VCF → results/ld_v3/{donors/<T>.txt, signal_proxies.tsv.gz, signal_pairs.tsv.gz} |
+| `ld/ld_v3.R` | Writes each tissue's freeze donor list (eQTL N, donors of Figure 4B and Table S4A, PLINK keep lists) and signal LD tables. | work/final/freeze/<T>.rds, fig5_delivery_v6 signals, v9 VCF → results/ld_v3/{donors/<T>.txt, signal_proxies.tsv.gz, signal_pairs.tsv.gz} |
 
 ## qtltools_comparison/
 
@@ -172,12 +172,12 @@ with this pipeline (repository `workflow/parity/`, scripts 01–06). The package
 | `qtltools_comparison/keep_qtltools.R` | Runs QTLtools on every donor with a value and on BOHR's variants, for the promoters where BOHR removed rare boundary samples; other rows are copied from the exact run. Real arm only. | as exact_qtltools.R, exact/ → exact_keep/v4/<mode>/<T>.real.promoters.tsv.gz |
 | `qtltools_comparison/pairs_qtltools.R` | Runs QTLtools on the promoter–variant pairs that BOHR tested, with the samples of the first run (all donors, mean fill); rows with identical inputs are copied from the exact and keep runs. | as exact_qtltools.R, exact/, exact_keep/ → pairs/v4/<mode>/<T>.<arm>.promoters.tsv.gz |
 | `qtltools_comparison/fill_qtltools.R` | Gives the no-fill results: promoters with a missing value are run on the donors with a value (real arm: the keep run's rows), all other rows come from the pairs run. Also writes a zero-fill reference. | pairs/, exact_keep/, freeze objects, perm maps, VCF → pairs_nofill/v4/<mode>/<T>.<arm>.promoters.tsv.gz, pairs_zero/ |
-| `qtltools_comparison/class_calib.R` | Builds the Fig. 2E units (`UNIT_MODE=merge_all`: a partial mirror pair is one unit; every computed component test counts) and the calls of BOHR and QTLtools per unit under several schemes. | final_nogate_v3m units (four arms), fig2e_freeze_v3m/bohr, unit list, pairs/, pairs_nofill/ → out/K_{units,map,summary,schemes,thresholds}_r5e80_merge_all |
+| `qtltools_comparison/class_calib.R` | Builds the Figure 2E units (`UNIT_MODE=merge_all`: a partial mirror pair is one unit; every computed component test counts) and the calls of BOHR and QTLtools per unit under several schemes. | final_nogate_v3m units (four arms), fig2e_freeze_v3m/bohr, unit list, pairs/, pairs_nofill/ → out/K_{units,map,summary,schemes,thresholds}_r5e80_merge_all |
 | `qtltools_comparison/dd2_arms_units.R` | Rebuilds the same units for the real and the three permuted arms and counts the calls of BOHR and QTLtools, with BH inside each arm and at the real arm's thresholds. | final_nogate_v3m units, K_map, K_units, pairs/, pairs_nofill/ → dd2_units.tsv.gz, dd2_arms.tsv, dd2_checks.txt |
 | `qtltools_comparison/dd11_fisher_rules.R` | Calls BOHR's units by rule BF: a component test passes BH over all component tests of the tissue, or both parts' smallest P < 0.05 and the Fisher combination of the Šidák-corrected parts passes BH over the units. Other rules are computed for comparison. | final_nogate_v3m units, unit list, dd2_units.tsv.gz → dd11_units_sidak.tsv.gz, dd11_arms_sidak.tsv, dd11_fisher_rules_sidak.txt |
-| `qtltools_comparison/prepare_panel_e_classes.R` | Counts Fig. 2E (BOHR's calls by class against QTLtools raw and rank-normal first, no fill) and Fig. 2F (calls in the permuted arms, and the range expected by chance from simulated uniform P values). | dd11_units_sidak, dd11_arms_sidak, dd2_arms, dd2_units, K_summary → panel_e_classes_20261120_sidak/{classes.csv, permuted_by_arm.csv, null_band.csv, CHECKS.txt} |
+| `qtltools_comparison/prepare_panel_e_classes.R` | Counts Figure 2E (BOHR's calls by class against QTLtools raw and rank-normal first, no fill) and Figure 2F (calls in the permuted arms, and the range expected by chance from simulated uniform P values). | dd11_units_sidak, dd11_arms_sidak, dd2_arms, dd2_units, K_summary → panel_e_classes_20261120_sidak/{classes.csv, permuted_by_arm.csv, null_band.csv, CHECKS.txt} |
 
 The first three scripts of `qtltools_comparison/` keep the root of the earlier run; the final run used them on `rerun_v4`
 (the mapping above). The scripts from `fig2e_r5e80_units.R` on keep the paths with which they ran; `v4` as their version
-argument means the final run, `paper` the earlier one. Fig. 2E and 2F are drawn, and Supplementary Tables 2d and 2e
+argument means the final run, `paper` the earlier one. Figures 2E and 2F are drawn, and Tables S2D and S2E
 formatted, from these outputs by scripts that are not included.

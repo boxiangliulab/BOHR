@@ -4,7 +4,7 @@
 # for your system before running anything. Loops over tissues, arms and chromosomes ran as PBS array or feeder jobs.
 set -euo pipefail
 cd 02_bohr_model_and_simulation
-# check against gamlss (Supplementary Methods 2): pilot inputs, then refits with gamlss; run 2 used gamlss_check/bohr2_engine.stage1b.R
+# check against gamlss (Supplemental methods 2): pilot inputs, then refits with gamlss; run 2 used gamlss_check/bohr2_engine.stage1b.R
 Rscript gamlss_check/prep_pilot.R
 OUTSUB=stage1_equiv_run2 Rscript gamlss_check/equiv_test.R
 NS="50 100 150 200 250 300 350 400 450 500 550 600"
@@ -36,7 +36,7 @@ for N in $NS; do
     PERM_IDS=config/m2_nothr/$B/ids_calib_random150genes.txt Rscript benchmark/baselines_v3.R calib M2 nf_$B $N $O/baselines_M2$B/calib/N$N.rds
   done
 done
-# 3. calibration with four more permutation sets (Supplementary Table 2b): seed bases 20262025, 20282025, 20292025, 20302025
+# 3. calibration with four more permutation sets (Table S2B): seed bases 20262025, 20282025, 20292025, 20302025
 for TAG in 2 3 4 5; do
   case $TAG in 2) BASE=20262025 ;; *) BASE=$((20252025 + TAG * 10000)) ;; esac
   for N in $NS; do

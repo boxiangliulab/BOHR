@@ -66,7 +66,7 @@ forward round and leave-one-out scan).
     builds from the stored outputs of `0103_proActiv_data_process_tissue.R` (GTEx v11: the promoter annotation with proActiv's
     class per tissue, proActiv's absolute and relative activity of the 92,557 external promoters in 22,865 samples), runs
     `relative_activity()` with its defaults and the 57 tissues (SMTSD) as `group`, and compares the promoters and genes left
-    after each step with SI Section 1, the final set with `Promoter_info_filter_5.RData`, and every value with
+    after each step with Supplemental methods Section 1, the final set with `Promoter_info_filter_5.RData`, and every value with
     `filter_5_recal_att_filter.RData`. Writes aggregate tables only (`12_steps_vs_paper.tsv`, `12_summary.tsv`) and the
     per-promoter reasons (`12_promoters.tsv.gz`). About 90 GB of memory and 6 minutes as a PBS job. Results:
     `STAGE3B2_REPORT.md`.

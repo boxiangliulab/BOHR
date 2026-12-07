@@ -3,7 +3,7 @@
 ## gene in that tissue (s2, NSCC; fetched to sens_clump/nscc_out/<tissue>/). Lead window as in the main analysis: r2 >= 0.1
 ## partners among the panel variants, farthest partner +/- 50 kb (lead +/- 50 kb without a partner). Intersection and
 ## union per pair as in 04_pairs.R. Genes that are not eGenes are not part of the sensitivity (no significant eQTL variant;
-## Fig. 4e class "no eQTL in this tissue" whatever the region).
+## Figure 4E class "no eQTL in this tissue" whatever the region).
 ## Output: sens_clump/pairs.tsv.gz (one row per signal x lead), sens_clump/eqtl_windows.tsv (per tissue x gene).
 suppressPackageStartupMessages(library(data.table))
 O <- "/projects/group/bliu/e1327989/GTEx/QTL_figure/rerun_v2/results/coloc_eqtl_ldwin"; SO <- file.path(O, "sens_clump")

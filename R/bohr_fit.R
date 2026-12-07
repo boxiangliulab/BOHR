@@ -28,7 +28,7 @@ fit_promoter <- function(yv, C_all, control) {
 #' association test of the response starts from this fit (see
 #' [bohr_test()]).
 #'
-#' The fitting rules are those of the BOHR paper (Supplementary Methods,
+#' The fitting rules are those of the BOHR paper (Supplemental methods,
 #' Section 2); their thresholds are set with [bohr_control()].
 #' \enumerate{
 #'   \item Missing values of `y` are removed. The response is skipped

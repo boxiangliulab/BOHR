@@ -20,7 +20,7 @@ choose the canonical member (higher wins). Defaults to the row means of
 \code{phenotype}.}
 
 \item{tol}{Tolerance of \eqn{y_1 + y_2 = 1} on the intermediate samples of an
-\code{interior_exact} pair. Default 1e-6 (SI Section 2).}
+\code{interior_exact} pair. Default 1e-6 (Supplemental methods Section 2).}
 }
 \value{
 A data frame with one row per group that has exactly two features:
@@ -40,7 +40,7 @@ pairs so that \code{\link[=bohr_cis]{bohr_cis()}} can count each event once.
 }
 \details{
 Following the BOHR paper (rules of \code{mirror_pairs.R} in the analysis code;
-SI Section 2), for each group with exactly two features among the rows of
+Supplemental methods Section 2), for each group with exactly two features among the rows of
 \code{phenotype}, using the samples where both are observed:
 \describe{
 \item{\code{boundary_exact}}{One feature is at 0 exactly when the other is at

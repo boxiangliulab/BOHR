@@ -1,12 +1,12 @@
 # Colocalization with GWAS traits, and variant effect prediction at MRAS
 
-**Methods §10–11; Supplementary Methods §10–11** (§11 and §12 in the code comments, which predate the removal of a
+**Methods §10–11; Supplemental methods §10–11** (§11 and §12 in the code comments, which predate the removal of a
 section). Each independent puQTL signal is tested by coloc against 51 GWAS traits in the 50 tissues, over the union of the
 puQTL LD window and the LD window of each clumped GWAS lead (P < 10⁻⁷). The GWAS loci are clumped with an
 ancestry-matched LD reference: the 799 European donors for the 32 European or mainly European GWAS files, all 943 donors
 for the 19 East Asian files. A colocalization is high-confidence at H4 ≥ 0.8 (2,181 of 90,886 tests, in 367 genes). At
 MRAS, AlphaGenome predicts the effect of the candidate variants (72 in the final version) on CAGE and PRO-cap signal at
-the four promoters (Fig. 6, Extended Data Fig. 6, Supplementary Tables 7–9).
+the four promoters (Figures 6 and S6, Tables S7–S9).
 
 **Run order.**
 1. GWAS inputs (earlier run; the final run reads its outputs): `gwas_inputs/prep_magic_eur.py` and `prep_ra_adipo_eur.R`
@@ -26,12 +26,12 @@ the four promoters (Fig. 6, Extended Data Fig. 6, Supplementary Tables 7–9).
 4. GWAS clumping (step 11) on the lab cluster: `gwas_coloc/11_clump_local.R` for every GWAS file, once with all 943 donors
    (`clump_ALL.pbs`) and once with the 799 European donors (`clump_EUR.pbs`). With the 943 donors it reproduces the NSCC
    clumping of the earlier run byte for byte (`leads.tsv` and `lead_partners.tsv` of all 51 GWAS files). `make_eurmix.R` then takes the European clumping for
-   the 32 files whose ancestry group in Supplementary Table 7a is European (31) or Multi-ancestry (1), and the 943-donor
+   the 32 files whose ancestry group in Table S7A is European (31) or Multi-ancestry (1), and the 943-donor
    clumping for the 19 East Asian files. 96 leads of the European files are monomorphic in the 799 donors; they are kept
    as leads without partners, so their window is the lead ± 50 kb.
 5. Steps 12–20 with the ancestry-matched clumps (`gwas_coloc/coloc_eur.pbs`): `12_pairs.R` → `13_subset_gwas.R` per GWAS
    file → `14_coloc_tissue.R` per tissue → `15_merge.R` → `16_make_canonical.R` (the paper's table, GWAS-lead tier 10⁻⁷)
-   → `20_mras_panel_ldwin.R` (MRAS tables of Fig. 6B, C, E). The coloc functions are those of
+   → `20_mras_panel_ldwin.R` (MRAS tables of Figures 6B, 6C, and 6E). The coloc functions are those of
    `../05_coloc_eqtl/v3c/coloc_final_lib.R`.
 
 The AlphaGenome predictions of the earlier version are inputs of item 3: `alphagenome_perbase_MRAS.py` (95 variants) and
@@ -54,7 +54,7 @@ result. `../05_coloc_eqtl/v3c/coloc_final_lib.R` does not have it.
 **Not included.** The job that ran the AlphaGenome prediction of the new candidate read the API key from a local file,
 so it is not included; `run.sh` gives its command (1-Mb interval, CAGE, PRO-cap, DNase and ATAC). It ran a copy of
 `alphagenome_perbase_MRAS_retry.py` that differs from it only in its docstring and in the comment of the key line. The
-scripts that build Supplementary Tables 7–9 and the figures are not included.
+scripts that build Tables S7–S9 and the figures are not included.
 
 **Paths.** The scripts of steps 01, 10, 12a, 12b and 12–20 keep the paths of the earlier runs. In the final run they ran
 as copies in which only folder names were changed:
@@ -78,13 +78,13 @@ added for the final run (`11_clump_local.R`, the three lab jobs, `make_eurmix.R`
 on NSCC and copied to the lab cluster, md5-checked) holds the donor lists in the two-column form that PLINK reads:
 `donors/ALL.txt` has the 943 donors of `ld_v3.R` (`../03_cis_mapping_conditional/ld/`) and `donors_EUR/ALL.EUR.txt` the 799
 of `ld_v3_eur_mras.R` (checked: the same donor sets); the step that wrote them was not kept. `make_eurmix.R` reads the
-ancestry group of each GWAS file from Supplementary Table 7a. `20_candidates.R` reads the earlier Supplementary Tables 9a
+ancestry group of each GWAS file from Table S7A. `20_candidates.R` reads the earlier Table S9A
 and 9d and an rsID map (dbSNP 156); in its labels and output columns, "paper" means the earlier version.
 
 **Counts written into the scripts.** `gwas_coloc/15_merge.R` asserts 50 per-tissue files (line 17).
 `score_r5e80_candidates.py` asserts 171 predicted variants, 72 candidates and 273 CAGE and 6 PRO-cap sense tracks;
-`20_candidates.R` asserts that the rebuilt earlier set equals the earlier Supplementary Table 9a; `make_eurmix.R` that
-its 51 files are those of Supplementary Table 7a. `coloc_eur.pbs` stops unless the 943-donor clumps equal the NSCC
+`20_candidates.R` asserts that the rebuilt earlier set equals the earlier Table S9A; `make_eurmix.R` that
+its 51 files are those of Table S7A. `coloc_eur.pbs` stops unless the 943-donor clumps equal the NSCC
 outputs of the earlier run for all 51 files and the 799-donor clumping has finished for all 51.
 
 `run.sh` lists the commands in the order they were run.
@@ -111,7 +111,7 @@ outputs of the earlier run for all 51 files and the 799-donor clumping has finis
 | `gwas_coloc/11_clump_local.R` | Clumps one GWAS file's significant SNPs recursively on PLINK r2 and finds each lead's LD partners, with the donors of CLUMP_DONORS. | gwas_sig/<trait>.tsv.gz, v9 PLINK bfiles (MAF >= 0.005 full set, MAF >= 0.05 panel), donor list → <outdir>/<trait>/{leads,lead_partners}.tsv, DONE |
 | `gwas_coloc/clump_ALL.pbs` | Lab job: 11_clump_local.R for the 51 GWAS files with all 943 donors, two at a time. | traits.txt, gwas_sig/ → clump_ALL/ |
 | `gwas_coloc/clump_EUR.pbs` | Lab job: the same with the 799 European donors. | traits.txt, gwas_sig/ → clump_EUR/ |
-| `gwas_coloc/make_eurmix.R` | Assembles the ancestry-matched clumps: European clumping for European and mainly European files, 943-donor clumping for East Asian files; leads without an r2 row get no partners. | clump_ALL/, clump_EUR/, Supplementary Table 7a (ancestry_group) → clump_EURmix/<trait>/, clump_EURmix_sources.tsv |
+| `gwas_coloc/make_eurmix.R` | Assembles the ancestry-matched clumps: European clumping for European and mainly European files, 943-donor clumping for East Asian files; leads without an r2 row get no partners. | clump_ALL/, clump_EUR/, Table S7A (ancestry_group) → clump_EURmix/<trait>/, clump_EURmix_sources.tsv |
 | `gwas_coloc/12a_puqtl_windows.R` | Attaches the earlier LD-window table's window to every puQTL analysis signal and lists the leads without one. | QTL_figure coloc_eqtl_ldwin/lead_windows.tsv and coloc_eqtl_v3c analysis set, results_v3c/analysis_set.rds → run_v3c/puqtl_windows.tsv, puqtl_leads_missing.tsv |
 | `gwas_coloc/12b_extra_puqtl_windows_nscc.sh` | Computes LD windows (PLINK 1.9 r2 >= 0.1 within 1 Mb, tissue donors) for the puQTL leads without one. | puqtl_leads_missing.tsv, v9 panel bfiles, tissue donor lists → extra_win/puqtl_extra_windows.tsv (read as nscc_out/puqtl_extra_windows.tsv) |
 | `gwas_coloc/coloc_eur.pbs` | Lab job of steps 12–20 with the ancestry-matched clumps; checks the clumps first. | clump_ALL/, clump_EUR/, clump_EURmix/ → the outputs of 12–20 in coloc_final_nogate_v3_r5e80_eur |
@@ -120,7 +120,7 @@ outputs of the earlier run for all 51 files and the 799-donor clumping has finis
 | `gwas_coloc/14_coloc_tissue.R` | Runs puQTL x GWAS coloc for one tissue on each candidate pair's union window (marginal or LOO scans). | analysis set, pairs, GWAS subsets, per-SNP statistics and LOO scans of cis mapping → run_v3c/per_tissue/coloc_ldwin_<tissue>.rds |
 | `gwas_coloc/15_merge.R` | Merges the per-tissue coloc pairs and keeps the best tested pair per signal x trait at each GWAS-lead tier. | run_v3c/per_tissue/coloc_ldwin_<tissue>.rds → run_v3c/results/coloc_ldwin_pairs.rds, coloc_ldwin_signal_trait_<tier>.rds, summary_totals_by_tier.tsv |
 | `gwas_coloc/16_make_canonical.R` | Builds the canonical coloc master and its summary totals at one GWAS-lead tier. | run_v3c/results/coloc_ldwin_signal_trait_<tier>.rds → results_v3c/coloc_ldwin_merged_1e7_v3c_20261106.rds, run_v3c/results/canonical_1e7/summary_*.tsv, gene_rank_* |
-| `gwas_coloc/20_mras_panel_ldwin.R` | Builds the MRAS x cardiovascular GWAS coloc tables over all tissues and the rs11713141 direction per MRAS unit. | results_v3c master, analysis set, pairs, GWAS subsets, per-SNP statistics and LOO scans → results_v3c/mras/*.tsv (inputs of Fig. 6B, C, E) |
+| `gwas_coloc/20_mras_panel_ldwin.R` | Builds the MRAS x cardiovascular GWAS coloc tables over all tissues and the rs11713141 direction per MRAS unit. | results_v3c master, analysis set, pairs, GWAS subsets, per-SNP statistics and LOO scans → results_v3c/mras/*.tsv (inputs of Figures 6B, 6C, and 6E) |
 
 ## alphagenome/
 
@@ -134,7 +134,7 @@ outputs of the earlier run for all 51 files and the 799-donor clumping has finis
 | `alphagenome/mras_peak_finalize.py` | Calls the common predicted CAGE peak set on the adrenal sense-strand track averaged over the 95 REF predictions. | perbase_MRAS/per_snp/*.npz, meta/CAGE_tracks.parquet, exon table → tables/predicted_cage_peaks_COMMON.tsv, fig_peak_common.{pdf,png} |
 | `alphagenome/mras_score_variants.py` | Scores the first 95 variants on the fixed CAGE and PRO-cap peaks and calls the common PRO-cap peak set. | perbase_MRAS/per_snp/*.npz, track metadata, predicted_cage_peaks_COMMON.tsv, old proxy tables → tables/predicted_procap_peaks_COMMON.tsv, score_*_peaks.tsv |
 | `alphagenome/score_v3_candidates.py` | Scores the 170 variants of the earlier version on the fixed CAGE and PRO-cap peaks (log2FC, P45112 share). | per_snp/*.npz of the 95- and 75-variant runs, predicted_*_peaks_COMMON.tsv, 161-candidate list → alphagenome_addon/tables/score_*_v3.tsv, ranking_v3_candidates.tsv |
-| `alphagenome/20_candidates.R` | Builds the MRAS candidate set of the final version (r2 >= 0.8 to the lead of any significant MRAS signal) and compares it with the earlier set and the predicted variants. | r5e80 analysis set, r5e80 and earlier ld_v3/signal_proxies.tsv.gz, earlier Supplementary Tables 9a and 9d, rsID map → checks/candidates_r5e80_vs_paper.tsv, mras_signals_r5e80.tsv |
+| `alphagenome/20_candidates.R` | Builds the MRAS candidate set of the final version (r2 >= 0.8 to the lead of any significant MRAS signal) and compares it with the earlier set and the predicted variants. | r5e80 analysis set, r5e80 and earlier ld_v3/signal_proxies.tsv.gz, earlier Tables S9A and S9D, rsID map → checks/candidates_r5e80_vs_paper.tsv, mras_signals_r5e80.tsv |
 | `alphagenome/score_r5e80_candidates.py` | Scores the 171 predicted variants on the fixed CAGE and PRO-cap peaks and flags the 72 candidates; checks that the 170 earlier variants reproduce the earlier tables. | per_snp/*.npz of the three runs, predicted_*_peaks_COMMON.tsv, candidates_r5e80_vs_paper.tsv, 161-candidate list, score_*_v3.tsv → alphagenome/tables/score_*_r5e80.tsv, ranking_r5e80_candidates.tsv |
 | `alphagenome/config/MRAS_allpromoter_snplist.txt` | Lists the 95 MRAS-locus variants of the first AlphaGenome run. | read by perbase_MRAS.pbs → alphagenome_perbase_MRAS.py |
 | `alphagenome/config/MRAS_v3_new_candidates_to_score.txt` | Lists the added MRAS candidate variants (74) of the first add-on job. | read by perbase_MRAS_v3add.pbs (first attempt) |

@@ -1,4 +1,4 @@
-### dd11_fisher_rules.R: BOHR's unit calls under several ways of combining a unit's evidence; Fig. 2E uses rule BF with PART=sidak.
+### dd11_fisher_rules.R: BOHR's unit calls under several ways of combining a unit's evidence; Figure 2E uses rule BF with PART=sidak.
 ### BOHR's unit calls under different ways of combining the μ part and the 0/1 part, real arm and the three permuted arms (units and tests as
 ### dd2_arms_units.R = class_calib.R UNIT_MODE merge_all). Part P = smallest P of the part x number of tests of the part (Bonferroni inside the part).
 ###   B   : a component passes BH 5% over all component tests of the tissue, or (no component passes, both parts P < 0.05) the Simes P passes BH over units.
@@ -55,7 +55,7 @@ out[["1 calls per rule: real arm; permuted arms with BH inside the arm; permuted
 for (m in c("raw", "rint")) { Q <- paste0("Q_nofill_", m)
   out[[paste0("2 totals against QTLtools ", m)]] <- rbindlist(lapply(c("B", "BF", "F", "S", "JF"), function(r) UU[, .(rule = r, BOHR = sum(get(r)), QTLtools = sum(get(Q)), shared = sum(get(r) & get(Q)), BOHR_only = sum(get(r) & !get(Q)),
      QTLtools_only = sum(!get(r) & get(Q)))]))[, fold := round(BOHR / QTLtools, 3)]
-  ## by class, Fig. 2E placement: a BOHR call by its class under the rule, a unit only QTLtools finds by near
+  ## by class, Figure 2E placement: a BOHR call by its class under the rule, a unit only QTLtools finds by near
   for (r in c("B", "BF", "JF")) { cc <- paste0("cl_", r); UU[, pl := fifelse(get(r), get(cc), near)]
     out[[paste0("3 by class (draft placement), rule ", r, ", QTLtools ", m)]] <- UU[, .(BOHR = sum(get(r)), QTLtools = sum(get(Q)), shared = sum(get(r) & get(Q)), BOHR_only = sum(get(r) & !get(Q)), QTLtools_only = sum(!get(r) & get(Q))),
        keyby = .(class = factor(pl, levels = CL))][, fold := round(BOHR / QTLtools, 3)] }

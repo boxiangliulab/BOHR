@@ -1,14 +1,14 @@
 #!/usr/bin/env Rscript
-### Per-promoter calls and power by simulated effect size at a fixed N = 300, from the final runs. Fig. 2B and Supplementary
+### Per-promoter calls and power by simulated effect size at a fixed N = 300, from the final runs. Figure 2B and Supplemental
 ### Table 2f re-bin these calls by the per-allele odds ratio (prepare_power_by_OR.R reads per_promoter.csv).
 ### Detection power by simulated effect size at ONE sample size, from the same final runs, tests and permutation-calibrated
-### thresholds as Fig. 2A: BOHR = the promoter-level P of prepare_data_v3.R (Simes, or Fisher under COMBINE); QTLtools modes = their single test; a call
+### thresholds as Figure 2A: BOHR = the promoter-level P of prepare_data_v3.R (Simes, or Fisher under COMBINE); QTLtools modes = their single test; a call
 ### is p <= the alpha = 0.05 quantile of the statistic's own null at that N (thresholds.csv). The setup and helpers (sources,
-### mirror de-duplication, n_mid >= 5 filter, Simes) are taken verbatim from prepare_data_v3.R, so the units are Fig. 2A's.
+### mirror de-duplication, n_mid >= 5 filter, Simes) are taken verbatim from prepare_data_v3.R, so the units are Figure 2A's.
 ### Effect size = the gene's simulated effect_size (after the generator's scale factor), x 2 for the dosage 0 -> 2 scale (the
-### same scale as Fig. 2D's x axis). It is the magnitude of the change in every component the effect type
+### same scale as Figure 2D's x axis). It is the magnitude of the change in every component the effect type
 ### moves (μ, p0 and/or p1; equal size, generator line 201 / v12 line 209). Bins of 0.05 from 0 to 0.6, then >= 0.6.
-### Built-in check: pooled over bins, power reproduces power.csv (Fig. 2A) at this N for every framework and model.
+### Built-in check: pooled over bins, power reproduces power.csv (Figure 2A) at this N for every framework and model.
 ### Output: data_v3_<DATASET>/power_by_effect_N<N>/ {per_promoter.csv, power_by_effect_bin.csv, CHECKS.txt}. Reads only.
 suppressMessages(library(data.table))
 Sys.setenv(DATASET = Sys.getenv("DATASET", "nothr_realjunc"), SEEDTAG = "")

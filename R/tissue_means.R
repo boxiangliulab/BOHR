@@ -50,7 +50,7 @@ tm_one <- function(y, min_samples, max_boundary, min_sd, maxit) {
 #' ROKU (package TCC). The mean is the overall mean
 #' \eqn{\mu (1 - p_0 - p_1) + p_1} of an intercept-only zero-and-one-inflated
 #' beta fit, or the sample mean where such a fit is not useful, as in the
-#' tissue-specificity analysis of the BOHR paper (SI Section 6).
+#' tissue-specificity analysis of the BOHR paper (Supplemental methods Section 6).
 #'
 #' For each feature and tissue, over the samples with a value:
 #' \enumerate{
@@ -101,11 +101,11 @@ tm_one <- function(y, min_samples, max_boundary, min_sd, maxit) {
 #'   (or named by sample ID), or a sample table (a data frame or the path of a
 #'   TSV file) with columns `sample` and `tissue`, as in [bohr_cis()].
 #' @param min_samples A feature gets no mean in a tissue with fewer values
-#'   than this. Default 10 (SI Section 6).
+#'   than this. Default 10 (Supplemental methods Section 6).
 #' @param max_boundary The sample mean is used when the share of 0s, or of 1s,
-#'   is at least this. Default 0.90 (SI Section 6).
+#'   is at least this. Default 0.90 (Supplemental methods Section 6).
 #' @param min_sd The sample mean is used when the standard deviation is this
-#'   or less. Default 0.05 (SI Section 6).
+#'   or less. Default 0.05 (Supplemental methods Section 6).
 #' @param control [bohr_control()]; only `maxit` (Newton steps of each fit) is
 #'   used.
 #' @param ncores Number of cores (forked processes; 1 on Windows).

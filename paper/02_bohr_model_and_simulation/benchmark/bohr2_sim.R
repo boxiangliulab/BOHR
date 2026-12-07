@@ -8,7 +8,7 @@
 ### Per tested genotype vector we record:
 ###   BOHR v2 : mu / nu / tau single-parameter LRT (log p), their Wald (log p), sigma-free joint LRT,
 ###             Firth penalised LRT for nu / tau (log p), convergence and separation flags
-###   Linear  : (a) logit-normal mu-LRT exactly as the old Fig. 2 baseline (y_logit ~ gt, sigma ~ gt,
+###   Linear  : (a) logit-normal mu-LRT exactly as the old Figure 2 baseline (y_logit ~ gt, sigma ~ gt,
 ###                 mu-LRT drops gt from mu, gamlss NO) + its Wald
 ###             (b) QTLtools-style OLS: y ~ g, t-test on the slope (raw activity)
 ### Promoter-level rules as production run_final2.R: prepare_y (SD skip and boundary-share skip, see below;

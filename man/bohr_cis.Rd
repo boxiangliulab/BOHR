@@ -80,7 +80,7 @@ overlapping [\code{pos} - \code{window}, \code{pos} + \code{window} - 1] are tes
 these chromosomes are mapped.}
 
 \item{min_genotype_count}{A variant is tested only when at least this many
-of the promoter's samples carry each dosage (0, 1 and 2). Default 5 (SI
+of the promoter's samples carry each dosage (0, 1 and 2). Default 5 (Supplemental methods
 Section 2).}
 
 \item{min_n_mid}{A mu unit is estimable when the promoter has at least this
@@ -95,19 +95,19 @@ promoter's samples at 0 (at 1) lies in this range, ends included. Default
 
 \item{acat_cap}{Cap each variant P value at \eqn{1 - 1/M}, for the \eqn{M}
 tested variants of the window, before ACAT (see \code{\link[=acat]{acat()}}). Default \code{TRUE},
-as in the paper's analysis code (not stated in the Methods or SI).}
+as in the paper's analysis code (not stated in the Methods or Supplemental methods).}
 
 \item{mirror}{Apply the exact-mirror-pair rule. Default \code{TRUE} (Methods
-Section 2; SI Section 2).}
+Section 2; Supplemental methods Section 2).}
 
 \item{mirror_tol}{Tolerance of \eqn{y_1 + y_2 = 1} for \code{interior_exact}
-pairs. Default 1e-6 (SI Section 2).}
+pairs. Default 1e-6 (Supplemental methods Section 2).}
 
 \item{major_score}{Optional numeric vector named by promoter ID that picks
 the canonical member of a mirror pair (see \code{\link[=mirror_pairs]{mirror_pairs()}}). Defaults to
 the mean relative activity in \code{phenotype}: over all samples pooled across
 tissues when \code{tissue} is given (the paper's rule: all samples of all 50
-tissues, SI Section 2), otherwise over the tissue's samples.}
+tissues, Supplemental methods Section 2), otherwise over the tissue's samples.}
 
 \item{control}{Fitting rules, optimiser limits and the choice of the p0/p1
 test, from \code{\link[=bohr_control]{bohr_control()}}; the defaults are the values of the BOHR

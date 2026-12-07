@@ -58,7 +58,7 @@ Rscript v3m/04_pairs_new_all.R
 for K in top clump; do tail -n +2 $O/eqtl_windows_${K}_new.tsv | cut -f1 | sort -u | xargs -P 8 -I{} python3 v3m/04b_extract_eqtl.py {} $K; done
 # B4. coloc per tissue, 4 tissues at a time with 4 cores each (lab job, 16 cores)
 Rscript -e "cat(unique(readRDS('$O/analysis_set.rds')\$tissue), sep = '\n')" | xargs -P 4 -I{} Rscript v3m/05_coloc_tissue_v3m.R {} 4
-# B5. final signal table and gene x tissue classes; per-signal classes (Fig. 4E)
+# B5. final signal table and gene x tissue classes; per-signal classes (Figure 4E)
 Rscript v3m/06_final_v3m.R
 Rscript v3m/eqtl_signal_classes.R $O/final_clump_v3m/coloc_eqtl_signals.tsv.gz $O/final_clump_v3m/signal_classes
 # B6. the names read downstream (GWAS step 12a, figure code)

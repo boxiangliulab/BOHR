@@ -3,32 +3,32 @@
 #' Collects the fitting rules and optimiser limits of the BOHR model of a
 #' proportion response with exact 0s and 1s. Every
 #' default is the value used in the BOHR paper; the section of the paper's
-#' Supplementary Methods (SI) or Methods that states it is given for each.
+#' Supplemental methods or Methods that states it is given for each.
 #' [bohr_fit()], [bohr_test()] and [bohr_cis()] take the result as `control`.
 #'
 #' @param min_samples A response is skipped when fewer observations than this
 #'   have a non-missing value, or fewer observations than covariates. Default
-#'   20 (SI Section 2).
+#'   20 (Supplemental methods Section 2).
 #' @param max_boundary A response is skipped when at least this share of its
-#'   observations lies at 0, or at 1. Default 0.95 (SI Section 2).
+#'   observations lies at 0, or at 1. Default 0.95 (Supplemental methods Section 2).
 #' @param min_sd A response is skipped when its standard deviation is this
-#'   value or less. Default 0.05 (SI Section 2).
+#'   value or less. Default 0.05 (Supplemental methods Section 2).
 #' @param endpoint Before fitting, the observations at a boundary (0 or 1) are
 #'   removed when that boundary holds this share of the observations or fewer;
-#'   the family then follows from the boundaries that remain. Default 0.05 (SI
+#'   the family then follows from the boundaries that remain. Default 0.05 (Supplemental methods
 #'   Section 2).
 #' @param maxit Maximum number of Newton (Fisher-scoring) iterations of each
-#'   fit, unpenalised and penalised. Default 200 (SI Section 2; Methods Section
+#'   fit, unpenalised and penalised. Default 200 (Supplemental methods Section 2; Methods Section
 #'   2).
 #' @param bfgs_maxit Maximum number of BFGS iterations that continue a
 #'   penalised fit not converged after `maxit` Newton steps; the BFGS result is
 #'   kept only if it does not lower the penalised log-likelihood. Default 1000
-#'   (Methods Section 2; SI Section 2 describes the step).
+#'   (Methods Section 2; Supplemental methods Section 2 describes the step).
 #' @param max_rounds Maximum number of rounds in which the penalised fits with
 #'   and without the predictor are restarted from each other's estimates,
-#'   until neither improves. Default 6 (SI Section 2).
+#'   until neither improves. Default 6 (Supplemental methods Section 2).
 #' @param firth Test p0 and p1 with Firth-penalised likelihood-ratio tests.
-#'   Default `TRUE` (SI Section 2). With `FALSE`, the unpenalised
+#'   Default `TRUE` (Supplemental methods Section 2). With `FALSE`, the unpenalised
 #'   likelihood-ratio tests (and estimates) are reported for p0 and p1
 #'   instead; these are not finite under separation.
 #' @param firth_null_start Also start each restricted penalised fit (the

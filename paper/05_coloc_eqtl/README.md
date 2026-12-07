@@ -1,10 +1,10 @@
 # Colocalization with cis-eQTLs
 
-**Methods §8; Supplementary Methods §8.** Each independent puQTL signal (its leave-one-out scan when the unit has more
+**Methods §8; Supplemental methods §8.** Each independent puQTL signal (its leave-one-out scan when the unit has more
 than one) is tested by coloc against the GTEx v11 eQTLs of its gene in the same tissue, over the union of the two LD
 windows (farthest partner with r² ≥ 0.1, ± 50 kb). For an eGene, the signal is tested against every clumped eQTL lead of
 the gene and keeps its best call; for other genes the lead is the GTEx top variant. Each signal is then classed as
-shared, distinct, no eQTL or unresolved (Fig. 4E, Supplementary Table 5).
+shared, distinct, no eQTL or unresolved (Figure 4E, Table S5).
 
 **Run order.** The final run ran the `v3m/` chain once, on the final units and signals (v3c), with every signal new. The
 earlier analysis set that `v3m/01_analysis_set_pairs.R` compares with (`results/coloc_eqtl_v3/analysis_set.rds`) was an

@@ -1,5 +1,5 @@
 ## fill_qtltools.R: QTLtools on the promoter-variant pairs BOHR tested, with the donors without a value left out (no fill).
-## The no-fill tables (pairs_nofill/) are the QTLtools results of Fig. 2E; the zero-fill tables are kept for reference.
+## The no-fill tables (pairs_nofill/) are the QTLtools results of Figure 2E; the zero-fill tables are kept for reference.
 ## QTLtools 1.2 cis --permute on the same promoter-variant pairs as BOHR (as pairs_qtltools.R), with the two treatments of a
 ## missing relative activity (the gene has no reads in that donor), in place of the promoter's mean:
 ##   nofill = the donors with a missing value take no part in that promoter's test (--include-samples = donors with a value);
@@ -56,7 +56,7 @@ if (arm == "real") { A <- td$act[U, , drop = FALSE]; Pe <- td$peer[U, , drop = F
 C <- cbind(td$pcs[U, , drop = FALSE], Pe[, seq_len(K), drop = FALSE]); colnames(C) <- c(paste0("PC", 1:ncol(td$pcs)), if (K > 0) paste0("peer_", seq_len(K)))
 pc <- ncol(C)
 
-## ---- promoters: those of the units compared in Fig. 2E (the pairs run's promoters), with BOHR's analysis samples ----
+## ---- promoters: those of the units compared in Figure 2E (the pairs run's promoters), with BOHR's analysis samples ----
 fr <- function(f, ...) fread(cmd = paste("zcat", shQuote(f)), ...)
 b <- fr(file.path(V2, "results/fig2e_freeze_v3m/bohr", paste0(t, ".real.tsv.gz")), select = c("promoter", "promoters_in_unit"))
 X <- fr(file.path(W, "consult/fig2e_20261119/main/out/units_paper_r5e80.tsv.gz"), select = c("set", "tissue", "unit"))

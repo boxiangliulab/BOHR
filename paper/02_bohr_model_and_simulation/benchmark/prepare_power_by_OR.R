@@ -1,8 +1,8 @@
 #!/usr/bin/env Rscript
-### Source Data for Fig. 2B and Supplementary Table 2f: power by the per-allele odds ratio of the simulated effect.
+### source data for Figure 2B and Table S2F: power by the per-allele odds ratio of the simulated effect.
 ### An effect of 0.5 on the probability scale reads easily as a 50% increase; an odds ratio does not. Calls, tests, thresholds and promoters are
 ### exactly those of the probability-scale version (prepare_power_by_effect.R -> power_by_effect_N<N>/per_promoter.csv, which
-### reproduces Fig. 2A at this N); this script only adds the true per-allele odds ratio of every promoter and re-bins by it.
+### reproduces Figure 2A at this N); this script only adds the true per-allele odds ratio of every promoter and re-bins by it.
 ###
 ### Truth. Both generators run with effect_scale = "prob" (M1 newsim_direct_nothreshold_indep.R arg 6 default, run by
 ### newmethod_bohr2/scripts/pbs_m1nothr_g2000.sh with args "N 2000 2"; M2 v12_simulation_nothr.R line 471). The scaled effect
@@ -23,8 +23,8 @@ FIGROOT <- "/projects/group/bliu/e1327989/GTEx/new_simulation/figures_bohr2"
 NM <- "/projects/group/bliu/e1327989/GTEx/new_simulation/newmethod_bohr2"
 COMBINE <- Sys.getenv("COMBINE", "simes"); stopifnot(COMBINE %in% c("simes", "fisher", "fisher_sidak")); CSFX <- c(simes = "", fisher = "_fisher", fisher_sidak = "_fishersidak")[[COMBINE]]   # as prepare_data_v3.R
 DATA <- file.path(FIGROOT, paste0("data_v3_", DATASET, CSFX)); stopifnot(DATASET %in% c("nothr_realjunc", "E80_nofloor_reads5", "E80_nofloor"))   # E80_*: same design tables
-## OR_BINS (Fig. 2B: linear x axis, OR <= 5): "main" (default) = bins 1-1.25-1.5-2-3-5-Inf -> power_by_OR_N<N>/ (unchanged);
-## "lin5" = the 3-5 bin split into 3-4 and 4-5 (>= 5 kept in the table, not drawn in Fig. 2B) -> power_by_OR_N<N>_lin5/. Same promoters and calls.
+## OR_BINS (Figure 2B: linear x axis, OR <= 5): "main" (default) = bins 1-1.25-1.5-2-3-5-Inf -> power_by_OR_N<N>/ (unchanged);
+## "lin5" = the 3-5 bin split into 3-4 and 4-5 (>= 5 kept in the table, not drawn in Figure 2B) -> power_by_OR_N<N>_lin5/. Same promoters and calls.
 OR_BINS <- Sys.getenv("OR_BINS", "main"); stopifnot(OR_BINS %in% c("main", "lin5"))
 IND <- file.path(DATA, sprintf("power_by_effect_N%d", NN)); OUTD <- file.path(DATA, sprintf("power_by_OR_N%d%s", NN, if (OR_BINS == "lin5") "_lin5" else "")); dir.create(OUTD, showWarnings = FALSE)
 M1GT <- file.path(NM, sprintf("m1_nothr_g2000/sim_N%d_G2000_realfloor", NN))

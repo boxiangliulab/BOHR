@@ -1,6 +1,6 @@
-## fig2e_r5e80_units.R: the units of the Fig. 2E comparison under the final promoter rules, with tables of the stored calls.
+## fig2e_r5e80_units.R: the units of the Figure 2E comparison under the final promoter rules, with tables of the stored calls.
 ## The steps that follow read only the unit list out/units_paper_r5e80.tsv.gz (set, tissue, unit, med_D); the other tables describe the calls.
-## Unit-level tables of the stored Fig. 2E calls for the earlier run ("paper", all units) and the final rules ("r5e80": v4 units with gene median reads >= 5 and
+## Unit-level tables of the stored Figure 2E calls for the earlier run ("paper", all units) and the final rules ("r5e80": v4 units with gene median reads >= 5 and
 ## neither share of 0 nor share of 1 >= 80%; BH again within tissue, method and arm; no refit), as in
 ## the earlier filter-only computation (variant G5E80). Then:
 ##   A  totals (they reproduce the filter-only totals);

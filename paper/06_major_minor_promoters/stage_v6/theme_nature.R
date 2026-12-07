@@ -1,4 +1,4 @@
-### theme_nature.R — portable Nature-standard ggplot2 theme + export helper.
+### theme_nature.R — portable publication-standard ggplot2 theme + export helper.
 ### Drop into any project: source("theme_nature.R").
 ### Requires: ggplot2; for save_pub() also svglite, ragg (cairo_pdf is base grDevices).
 suppressMessages({library(ggplot2)})
@@ -7,7 +7,7 @@ suppressMessages({library(ggplot2)})
 PALETTE <- c(primary = "#C0392B", baseline = "#2E5A88")
 NATURE_FONT <- "Arial"   # set explicitly; "sans" resolves to DejaVu, not Arial
 
-## Nature-standard theme. base_size in pt (5-7 typical; 7 = this project default).
+## publication-standard theme. base_size in pt (5-7 typical; 7 = this project default).
 theme_nature <- function(base_size = 7, base_family = NATURE_FONT) {
   theme_classic(base_size = base_size, base_family = base_family) +
     theme(

@@ -52,7 +52,7 @@ if (arm == "real") { A <- td$act[U, , drop = FALSE]; Pe <- td$peer[U, , drop = F
 C <- cbind(td$pcs[U, , drop = FALSE], Pe[, seq_len(K), drop = FALSE]); colnames(C) <- c(paste0("PC", 1:ncol(td$pcs)), if (K > 0) paste0("peer_", seq_len(K)))
 pc <- ncol(C)
 
-## ---- promoters: those of the units compared in Fig. 2E, with BOHR's analysis samples (they fix the variant list) ----
+## ---- promoters: those of the units compared in Figure 2E, with BOHR's analysis samples (they fix the variant list) ----
 fr <- function(f, ...) fread(cmd = paste("zcat", shQuote(f)), ...)
 b <- fr(file.path(V2, "results/fig2e_freeze_v3m/bohr", paste0(t, ".real.tsv.gz")), select = c("promoter", "promoters_in_unit"))
 X <- fr(file.path(W, "consult/fig2e_20261119/main/out/units_paper_r5e80.tsv.gz"), select = c("set", "tissue", "unit"))

@@ -1,7 +1,7 @@
-## class_calib.R: BOHR's and QTLtools' calls per unit, by the part of BOHR's model that is significant (Fig. 2E).
-## Fig. 2E uses UNIT_MODE=merge_all: the unit map, the real-arm calls of scheme B (B_bh), column near and the no-fill QTLtools calls.
+## class_calib.R: BOHR's and QTLtools' calls per unit, by the part of BOHR's model that is significant (Figure 2E).
+## Figure 2E uses UNIT_MODE=merge_all: the unit map, the real-arm calls of scheme B (B_bh), column near and the no-fill QTLtools calls.
 ## BOHR's discoveries two ways, each at BH 5% and at a permutation-matched FDR of 5%, per tissue:
-##   S (the earlier Fig. 2E rule): unit P = Simes over the unit's component tests; a unit is a discovery by its unit P; its class = the
+##   S (the earlier Figure 2E rule): unit P = Simes over the unit's component tests; a unit is a discovery by its unit P; its class = the
 ##       components that pass BH inside the unit at the unit-level level (Benjamini-Bogomolov: 0.05 R / m for BH, the unit P
 ##       threshold for the matched set);
 ##   D (direct): every component test (mu, p0, p1 of every unit) is a hypothesis of its own; a component is significant by
@@ -17,7 +17,7 @@
 ## UNIT_MODE: a pair of promoters whose 0/1
 ## pattern is an exact mirror but whose interior values are not ("partial pair") shares one boundary test in BOHR (kept at one
 ## promoter, dropped at the other as a duplicate), while QTLtools tests both promoters and sees the same switch twice.
-##   base  = as the earlier Fig. 2E rule: only pairs exact in both parts are one unit; a partial pair stays two units;
+##   base  = as the earlier Figure 2E rule: only pairs exact in both parts are one unit; a partial pair stays two units;
 ##   merge = a partial pair is one unit as well (BOHR: all its primary tests; QTLtools: the smaller P of its promoters);
 ##   drop  = the promoters of partial pairs are left out for both methods;
 ##   droppairs = every promoter of an exact or partial pair is left out (single promoters only).
@@ -29,7 +29,7 @@
 ##   (none)   = only BOHR's estimable component tests count;
 ##   _all     = every component test BOHR computed counts (finite P, not a dropped duplicate), estimable or not;
 ##   _dropne  = units with a computed test that is not estimable are left out for both methods.
-## The units are those of Fig. 2E in every case (at least one estimable test), the promoters QTLtools was run on.
+## The units are those of Figure 2E in every case (at least one estimable test), the promoters QTLtools was run on.
 ## Usage: Rscript class_calib.R <v4|paper> <ncores>
 suppressPackageStartupMessages({ library(data.table); library(parallel) })
 a <- commandArgs(TRUE); ver <- a[1]; NC <- as.integer(a[2]); if (is.na(NC)) NC <- 4

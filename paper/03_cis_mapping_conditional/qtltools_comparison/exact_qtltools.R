@@ -1,4 +1,4 @@
-## exact_qtltools.R: QTLtools on exactly BOHR's inputs (the first of the matched QTLtools runs of Fig. 2E).
+## exact_qtltools.R: QTLtools on exactly BOHR's inputs (the first of the matched QTLtools runs of Figure 2E).
 ## Its rows are reused by keep_qtltools.R and pairs_qtltools.R wherever their inputs are the same.
 ## Runs QTLtools 1.2 cis --permute on exactly the inputs BOHR analysed, promoter by promoter:
 ##   samples  = the promoter's analysis samples after BOHR's prepare_y (missing values dropped; a boundary value held by <= 5% of
@@ -49,7 +49,7 @@ if (arm == "real") { A <- td$act[U, , drop = FALSE]; Pe <- td$peer[U, , drop = F
 C <- cbind(td$pcs[U, , drop = FALSE], Pe[, seq_len(K), drop = FALSE]); colnames(C) <- c(paste0("PC", 1:ncol(td$pcs)), if (K > 0) paste0("peer_", seq_len(K)))
 pc <- ncol(C)
 
-## ---- promoters: those of the units compared in Fig. 2E ----
+## ---- promoters: those of the units compared in Figure 2E ----
 fr <- function(f, ...) fread(cmd = paste("zcat", shQuote(f)), ...)
 b <- fr(file.path(V2, "results/fig2e_freeze_v3m/bohr", paste0(t, ".real.tsv.gz")), select = c("promoter", "promoters_in_unit"))
 X <- fr(file.path(W, "consult/fig2e_20261119/main/out/units_paper_r5e80.tsv.gz"), select = c("set", "tissue", "unit"))

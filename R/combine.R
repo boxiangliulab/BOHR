@@ -28,7 +28,7 @@ acat_log <- function(logp, cap = TRUE) { p <- exp(logp[is.finite(logp)]); if (!l
 #'   [bohr_cis()] combines log P values.
 #' @param cap Cap each P value at \eqn{1 - 1/M} (\eqn{M} = number of P values)
 #'   before combining. Default `TRUE`, as in the paper's analysis code (not
-#'   stated in the Methods or SI).
+#'   stated in the Methods or Supplemental methods).
 #' @return The combined P value (not logged); `NA` when no P value is usable,
 #'   and 0 when any P value is 0.
 #' @references Liu Y, Xie J (2020). Cauchy combination test: a powerful test

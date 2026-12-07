@@ -1,4 +1,4 @@
-## fig2e_deliver_freeze_v3m_pairs.R: Fig. 2E on the mirror rule v3 units (results/final_nogate_v3m, in which
+## fig2e_deliver_freeze_v3m_pairs.R: Figure 2E on the mirror rule v3 units (results/final_nogate_v3m, in which
 ## exact switches are p0 on the silent TSS), with exact mirror pairs counted once.
 ## Why: for an exact pair (boundary_exact & interior_exact) y_B = 1 - y_A in every donor, so QTLtools' linear test is identical for
 ## the two promoters; under v3 both promoters carry primary units, and promoter-level counting would count one switch twice.
@@ -6,7 +6,7 @@
 ##   BOHR unit p = Simes over the primary units of the unit's promoters; QTLtools unit p = the smallest p of its promoters
 ##   (identical for exact pairs); BH over units; layer classes (Benjamini-Bogomolov) within the unit.
 ## Everything else as in the freeze version of this comparison, described below. Output: results/fig2e_freeze_v3m/.
-## Fig. 2E on the freeze definition (one definition, the real data; perm1 and perm2 were added
+## Figure 2E on the freeze definition (one definition, the real data; perm1 and perm2 were added
 ## for all 50 tissues). Same rules and output layout as the pilot version:
 ##   * BOHR promoter p = Simes over the promoter's PRIMARY units (dedup_drop == FALSE & estimable), BH over promoters;
 ##     layer classes from Benjamini-Bogomolov stage 2 (BH within the selected promoter at level q * R / m).

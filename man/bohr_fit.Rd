@@ -51,7 +51,7 @@ association test of the response starts from this fit (see
 \code{\link[=bohr_test]{bohr_test()}}).
 }
 \details{
-The fitting rules are those of the BOHR paper (Supplementary Methods,
+The fitting rules are those of the BOHR paper (Supplemental methods,
 Section 2); their thresholds are set with \code{\link[=bohr_control]{bohr_control()}}.
 \enumerate{
 \item Missing values of \code{y} are removed. The response is skipped

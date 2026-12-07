@@ -1,4 +1,4 @@
-## Parity of relative_activity() with the paper's promoter filter (0103_proActiv_data_process_tissue.R, SI Section 1).
+## Parity of relative_activity() with the paper's promoter filter (0103_proActiv_data_process_tissue.R, Supplemental methods Section 1).
 ##
 ## Inputs (the stored outputs of 0103, GTEx v11 run; one folder):
 ##   filter_5_rdata.RData            rdata: rowData of every promoter (proActiv annotation + <tissue>.class per tissue)
@@ -47,7 +47,7 @@ ra <- relative_activity(pa, group = group)
 say("relative_activity() done;", nrow(ra$relative), "promoters kept")
 print(ra$steps, row.names = FALSE)
 
-## expected (SI Section 1; tables/source_data/figure1/intermediate/filter_reproduction_counts.tsv; C06_promoter_cascade_output.txt)
+## expected (Supplemental methods Section 1; tables/source_data/figure1/intermediate/filter_reproduction_counts.tsv; C06_promoter_cascade_output.txt)
 exp <- data.frame(step = c("annotated", "external", "active", "multi_promoter_gene", "nonzero", "missing", "mean", "min_promoters"),
                   promoters = c(134842, 92557, 41203, 31519, 26508, 25047, 21016, 10826),
                   genes = c(54117, 52037, 28268, NA, NA, NA, NA, 4744),

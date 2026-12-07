@@ -51,7 +51,7 @@ missing values on the samples used. In the paper: proActiv's absolute
 promoter activity.}
 
 \item{abs_z}{A promoter's absolute activity changes when \eqn{|z| \ge}
-\code{abs_z}. Default 1.96 (SI Section 2).}
+\code{abs_z}. Default 1.96 (Supplemental methods Section 2).}
 
 \item{ncores}{Number of cores (forked processes; 1 on Windows).}
 
@@ -108,7 +108,7 @@ backward steps of the BOHR paper, and returns each signal's lead variant
 with its statistics.
 }
 \details{
-The steps (Methods Section 7; SI Section 7):
+The steps (Methods Section 7; Supplemental methods Section 7):
 \enumerate{
 \item \strong{Forward.} The first signal is the unit's leader, the variant with
 the smallest P value. In each round the selected variants are appended
@@ -139,7 +139,7 @@ the rows of \code{genotype} (the VCF order in the paper).
 \strong{Exact mirror pairs.} The units are those of \code{\link[=bohr_cis]{bohr_cis()}} after its
 mirror rule: a boundary event of an exact mirror pair is a p0 unit at the
 promoter that goes silent. With \code{absolute}, each significant p0 unit of a
-\code{boundary_exact} pair is labelled by absolute activity (SI Section 2,
+\code{boundary_exact} pair is labelled by absolute activity (Supplemental methods Section 2,
 "Which promoter a boundary event regulates"): the absolute activity of each
 promoter of the pair is regressed (least squares) on the leader's dosage,
 with the covariates and the unit's other kept signals; a promoter changes

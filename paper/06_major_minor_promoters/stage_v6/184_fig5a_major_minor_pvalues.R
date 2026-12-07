@@ -1,5 +1,5 @@
 ## 184 (2026-11-11) -- P values for major vs minor TSS marks, on exactly the
-## units of Fig. 5A / Source Data Fig5a (script 134: every tested (tissue, promoter) of a two-promoter gene with a TSS element, once;
+## units of Figure 5A / source data Fig5a (script 134: every tested (tissue, promoter) of a two-promoter gene with a TSS element, once;
 ## per unit = share of the tissue's matched ENCODE samples with the mark called, z > 1.64; major/minor = pooled usage, mirror_pairs).
 ## Marks: DNase, H3K27ac, H3K4me3; plus "H3K27ac only" (k27_balance: share of samples with H3K27ac and not H3K4me3 among samples with either).
 ## Tests, each two-sided, major vs minor:
@@ -7,7 +7,7 @@
 ##   (2) gene-clustered bootstrap (B = 2000, seed 20261003 as 122a/134): genes resampled with replacement over the pooled major + minor
 ##       table (a gene's major and minor units travel together); statistic = mean(major) - mean(minor);
 ##       P = max(2 * min(share of b <= 0, share of b >= 0), 1/B) -> floor 5e-4 (convention of 71/110, Methods §9).
-## Does not change any figure or Source Data. Output: out/PROMOTER_LEVEL_v4/184_fig5a_major_minor_pvalues.tsv
+## Does not change any figure or source data. Output: out/PROMOTER_LEVEL_v4/184_fig5a_major_minor_pvalues.tsv
 F5S <- Sys.getenv("F5S", "/home/e1327989/f5_stage_20261106_v6")
 src <- readLines(file.path(F5S, "code/134_major_minor_pooled_chromatin.R"))
 stop_at <- grep("^bt <- function", src) - 1

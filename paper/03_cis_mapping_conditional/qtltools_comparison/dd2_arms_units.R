@@ -1,4 +1,4 @@
-### dd2_arms_units.R: rebuilds the units of Fig. 2E from BOHR's component tables, for the real arm and the
+### dd2_arms_units.R: rebuilds the units of Figure 2E from BOHR's component tables, for the real arm and the
 ### three permuted arms, exactly as class_calib.R does with UNIT_MODE = merge_all (its tables are read, not written):
 ###   component tests = rerun_v4/results/final_nogate_v3m/freeze/<Tissue>.<arm>.units.rds, dedup_drop == FALSE, finite P (every computed test);
 ###   unit0 = mirror_pair_id for pairs exact in both parts, else the promoter; kept if in the unit list of fig2e_r5e80_units.R;
@@ -11,7 +11,7 @@
 ###           unit P = Fisher's combination of the two part P values (4 d.f.) when both parts were tested, else the one part P; BH 5% over units.
 ###   QTLtools: unit P = smallest P of the unit's promoters (K_map), BH 5% over units; kinds nofill (donors without a value left out) and
 ###           pairs (mean fill; all permuted arms exist), modes raw and rint.
-### For every permuted arm: discoveries with BH run inside the arm (the quantity shown in Fig. 2F) and the number of units
+### For every permuted arm: discoveries with BH run inside the arm (the quantity shown in Figure 2F) and the number of units
 ### that pass the REAL arm's thresholds (the estimate of false discoveries among the real discoveries).
 ### Output (this folder): dd2_arms.tsv (tissue x arm x method), dd2_units.tsv.gz (one row per unit, real arm), dd2_checks.txt.
 ### Usage: Rscript dd2_arms_units.R <ncores>

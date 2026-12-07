@@ -36,8 +36,8 @@ reports, the element set of the chromatin analysis, file names of the new run) a
 ## What is here
 
 - **The key analysis scripts, as they were run in the final version.** Each script is a copy of the file that ran. Scripts
-  that only draw figures, format Supplementary Tables or Source Data, or check numbers for the text are not included, nor
-  are side analyses whose outputs the paper does not use, nor sensitivity analyses reported only in the Supplementary
+  that only draw figures, format Supplemental Tables or source data, or check numbers for the text are not included, nor
+  are side analyses whose outputs the paper does not use, nor sensitivity analyses reported only in the Supplemental
   Information.
 - **Cleaning.** Comments were cleaned and nothing else: comments in Chinese were translated into English or removed, and
   comments that referred to internal working notes were removed or corrected. In a few scripts the text of printed
@@ -47,13 +47,13 @@ reports, the element set of the chromatin analysis, file names of the new run) a
   - In `05_coloc_eqtl/v3m/05_coloc_tissue_v3m.R` and `05_coloc_eqtl/ldwin/clumped_leads/s5_coloc_tissue_v2.R`, one line
     was corrected after the runs. As run, it stored 0 in the `n_int` column (variants in the intersection of the two LD
     windows) of clumped-lead pairs, because data.table resolved `n_int = n_int` to the table's own column. The filter on
-    that count used the local value, so no pair or call changes; Supplementary Table 5a carries the recomputed counts.
+    that count used the local value, so no pair or call changes; Table S5A carries the recomputed counts.
   - `04_tissue_specificity_traits/tissue_specificity/roku_freeze51.R` calls `TCC::ROKU`; as run, it sourced a copy of
     TCC 1.52.0's `R/ROKU.R`, which gives the same calls.
   - The runs of 2026-11-24 (folders 04 and 07) wrote to a folder whose name is given here as its alias,
     `nofloor_full/consult/freeze_ld_20261124`.
 - **`MANIFEST.tsv`** gives, for every file, its source path (the copy that ran), the md5 of the source and of the copy,
-  the number of edited comment and string lines, and the Methods and Supplementary Methods sections it implements.
+  the number of edited comment and string lines, and the Methods and Supplemental methods sections it implements.
 - **Paths.** The scripts keep the absolute paths of the earlier runs (the lab cluster and NSCC). The final run used
   copies in which only folder prefixes and run roots differ, made with `checks/redirect.py`: on the lab cluster,
   `/projects/group/bliu/e1327989/GTEx` and `/home/e1327989/project/GTEx` became `…/GTEx/nofloor_full/GTEx`; on NSCC the
@@ -68,15 +68,15 @@ reports, the element set of the chromatin analysis, file names of the new run) a
 
 ## Layout
 
-| folder | Methods (and Supplementary Methods) | what it does |
+| folder | Methods (and Supplemental methods) | what it does |
 |---|---|---|
-| `01_promoter_quantification/` | §1 | proActiv per tissue, promoter filter, relative activity; the release comparison (Fig. 1A,B) |
-| `02_bohr_model_and_simulation/` | §2–3 | the BOHR engine, the check against gamlss, simulations and benchmarking (Fig. 2) |
+| `01_promoter_quantification/` | §1 | proActiv per tissue, promoter filter, relative activity; the release comparison (Figures 1A and 1B) |
+| `02_bohr_model_and_simulation/` | §2–3 | the BOHR engine, the check against gamlss, simulations and benchmarking (Figure 2) |
 | `03_cis_mapping_conditional/` | §4, §5, §7 | inputs and covariates, per-SNP scan, units and FDR, independent signals, LD, QTLtools comparison |
-| `04_tissue_specificity_traits/` | §6 | tissue-specific promoters (ROKU) and donor-trait tests (Fig. 3) |
-| `05_coloc_eqtl/` | §8 | colocalization with GTEx v11 eQTLs (Fig. 4) |
-| `06_major_minor_promoters/` | §9 | major and minor promoters, eQTL direction, chromatin marks (Fig. 5) |
-| `07_coloc_gwas_alphagenome/` | §10–11 | colocalization with 51 GWAS traits; AlphaGenome at MRAS (Fig. 6) |
+| `04_tissue_specificity_traits/` | §6 | tissue-specific promoters (ROKU) and donor-trait tests (Figure 3) |
+| `05_coloc_eqtl/` | §8 | colocalization with GTEx v11 eQTLs (Figure 4) |
+| `06_major_minor_promoters/` | §9 | major and minor promoters, eQTL direction, chromatin marks (Figure 5) |
+| `07_coloc_gwas_alphagenome/` | §10–11 | colocalization with 51 GWAS traits; AlphaGenome at MRAS (Figure 6) |
 | `checks/redirect.py` | | the folder-prefix redirect that made the run copies |
 
 Section numbers are those of the manuscript. Comments in some scripts use the numbering of an earlier draft, in which
@@ -104,8 +104,8 @@ the parity script and its result.
 | P-value combination (§2, §5) | inside the scripts above | `acat()`, `simes()` | package test `test-cis-parity.R` | identical to the engine's functions, including the underflow and small-P branches |
 
 Steps without a package counterpart, which use the BOHR results but are not part of the method: proActiv quantification,
-the simulations and benchmark of Fig. 2, the QTLtools comparison, colocalization with eQTLs and GWAS (coloc), the
-major/minor-promoter and chromatin analysis of Fig. 5, and AlphaGenome at MRAS.
+the simulations and benchmark of Figure 2, the QTLtools comparison, colocalization with eQTLs and GWAS (coloc), the
+major/minor-promoter and chromatin analysis of Figure 5, and AlphaGenome at MRAS.
 
 **Package defaults and the final rules.** The defaults of `bohr_control()` are the earlier skip rules (`min_sd = 0.05`,
 `max_boundary = 0.95`). `bohr_control(min_sd = 0.005, max_boundary = 0.80)` applies the final ones; the read-depth rule
@@ -130,7 +130,7 @@ version (the skip rule and several inputs changed), so it is not included here. 
 
 The analyses use GTEx v11 RNA-seq junction counts, genotypes (GTEx v9 VCF) and donor phenotypes, which are protected
 and available through dbGaP (phs000424); GTEx v11 eQTL summary statistics (GTEx portal); ENCODE SCREEN cCREs and
-Z-scores; and the GWAS summary statistics listed in Supplementary Table 7. No individual-level data are included here.
+Z-scores; and the GWAS summary statistics listed in Table S7. No individual-level data are included here.
 
 ## Software
 

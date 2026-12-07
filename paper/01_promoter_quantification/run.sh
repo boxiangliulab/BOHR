@@ -10,7 +10,7 @@ Rscript 0102_run_proActiv_tissue.R
 # 1. proActiv per tissue on every junction of the GTEx v11 STAR tables (no read floor); NSCC array 1-57, 16 cores each,
 #    run in the folder that holds the annotation object (built with the call of 0102 lines 11-14, see README)
 for k in $(seq 1 57); do Rscript run_proActiv_arm.R "$k" 16 nofloor; done
-# 2. merge the 57 runs, filter promoters (SI 1), relative activity over the gene's external promoters
+# 2. merge the 57 runs, filter promoters (Supplemental methods 1), relative activity over the gene's external promoters
 #    (NSCC, run in /scratch/users/nus/e1327989/junction_floor/nofloor, which holds ./proActiv/*.rds and att_sample.info.RData)
 Rscript 0103_proActiv_data_process_tissue.R
 # 3. rebuild the absolute-activity file of step 2 by sample name (setwd() pointed at the folder of step 2)
@@ -22,7 +22,7 @@ Rscript export_txt.R /scratch/users/nus/e1327989/junction_floor/nofloor \
   /scratch/users/nus/e1327989/nofloor_full/GTEx/v11 /scratch/users/nus/e1327989/nofloor_full/GTEx/peer/v11
 Rscript export_txt.R /projects/group/bliu/e1327989/GTEx/nofloor_full/GTEx/v11 /projects/group/bliu/e1327989/GTEx/nofloor_full/GTEx/v11 \
   /projects/group/bliu/e1327989/GTEx/nofloor_full/fork_checks/peer_input_lab
-# release comparison (Fig. 1A,B; earlier run, not repeated): GTEx v8 junction counts to SJ.out.tab files, junctions with
+# release comparison (Figures 1A and 1B; earlier run, not repeated): GTEx v8 junction counts to SJ.out.tab files, junctions with
 # at least five uniquely mapped reads, annotations of GTEx v6p (GENCODE v19) and v8 (v26), then the comparison
 bash 0101_transform.sh
 bash 0101_junction_filter.sh

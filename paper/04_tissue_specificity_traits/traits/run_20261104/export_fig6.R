@@ -1,5 +1,5 @@
 ## =============================================================================
-## export_fig6.R -- export of the run 20261104 trait regression for Figure 6 (Supplementary Tables S9a/S9b: direction consistency, "double significant") (mirror rule v3)
+## export_fig6.R -- export of the run 20261104 trait regression for Figure 6 (Supplemental Tables S9a/S9b: direction consistency, "double significant") (mirror rule v3)
 ## Input: results/summary/units_real.rds (all test units, including partner units removed by mirror de-duplication)
 ## Output: results/export/trait_regression_units.tsv.gz + README_trait_regression.txt
 ## =============================================================================

@@ -78,7 +78,7 @@ cond_pass <- function(jobs, PP, control, ncores, chunk_size) {
 #' backward steps of the BOHR paper, and returns each signal's lead variant
 #' with its statistics.
 #'
-#' The steps (Methods Section 7; SI Section 7):
+#' The steps (Methods Section 7; Supplemental methods Section 7):
 #' \enumerate{
 #'   \item **Forward.** The first signal is the unit's leader, the variant with
 #'     the smallest P value. In each round the selected variants are appended
@@ -109,7 +109,7 @@ cond_pass <- function(jobs, PP, control, ncores, chunk_size) {
 #' **Exact mirror pairs.** The units are those of [bohr_cis()] after its
 #' mirror rule: a boundary event of an exact mirror pair is a p0 unit at the
 #' promoter that goes silent. With `absolute`, each significant p0 unit of a
-#' `boundary_exact` pair is labelled by absolute activity (SI Section 2,
+#' `boundary_exact` pair is labelled by absolute activity (Supplemental methods Section 2,
 #' "Which promoter a boundary event regulates"): the absolute activity of each
 #' promoter of the pair is regressed (least squares) on the leader's dosage,
 #' with the covariates and the unit's other kept signals; a promoter changes
@@ -152,7 +152,7 @@ cond_pass <- function(jobs, PP, control, ncores, chunk_size) {
 #'   missing values on the samples used. In the paper: proActiv's absolute
 #'   promoter activity.
 #' @param abs_z A promoter's absolute activity changes when \eqn{|z| \ge}
-#'   `abs_z`. Default 1.96 (SI Section 2).
+#'   `abs_z`. Default 1.96 (Supplemental methods Section 2).
 #' @param ncores Number of cores (forked processes; 1 on Windows).
 #' @param chunk_size Number of variants per parallel task (default 50, as in
 #'   the paper's code).

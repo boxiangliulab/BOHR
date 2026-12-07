@@ -1,11 +1,11 @@
 # The BOHR model and simulation benchmarking
 
-**Methods §2–3; Supplementary Methods §2–3.** `engine/` is the BOHR likelihood used by every analysis of the paper: the
+**Methods §2–3; Supplemental methods §2–3.** `engine/` is the BOHR likelihood used by every analysis of the paper: the
 zero-and-one-inflated beta model fitted as a beta regression on the values between 0 and 1 and a multinomial logit model
 for 0, between and 1; likelihood-ratio tests of μ (with the small-sample F correction) and Firth-penalised
 likelihood-ratio tests of p0 and p1. `gamlss_check/` compares the engine with gamlss refits. The simulations measure
-calibration and power against QTLtools-style linear tests (Fig. 2A–D, Extended Data Fig. 2, Supplementary Tables 2a–c
-and 2f). The comparison with QTLtools on GTEx data (Fig. 2E,F, Supplementary Tables 2d,e) is in
+calibration and power against QTLtools-style linear tests (Figures 2A–2D and S2, Tables S2A–S2C
+and 2f). The comparison with QTLtools on GTEx data (Figures 2E and 2F, Tables S2D and S2E) is in
 `../03_cis_mapping_conditional/qtltools_comparison/`.
 
 **Run order.** The simulated data were generated once and reused. Simulated activity:
@@ -15,7 +15,7 @@ run again on the unfiltered STAR junction files, with no junction-read floor (`s
 on NSCC, 2 batches × 12 sample sizes); it also writes each gene's junction reads. Fits: `benchmark/bohr2_sim.R` (BOHR) and
 `benchmark/baselines_v3.R` (linear tests), for power and for calibration (1,000 genotype permutations of the calibration
 genes in `config/`, drawn as in `INLINE_STEPS.md`), with the final promoter rules (`SKIP_FRAC=0.80`, `SD_SKIP=0`). The
-calibration runs were repeated with four more permutation seed bases (Supplementary Table 2b). Summaries, all with
+calibration runs were repeated with four more permutation seed bases (Table S2B). Summaries, all with
 `DATASET=E80_nofloor_reads5` (simulated RNA-seq genes with a median of fewer than five gene reads are dropped):
 `benchmark/combined_p_and_p0p1_v3.R` (null FPR and QQ points of the p0 and p1 tests); then, with `COMBINE=fisher_sidak`
 (the combined BOHR P value of Methods §2), `benchmark/prepare_data_v3.R` (power, thresholds, FPR, QQ, effect recovery),
@@ -42,8 +42,8 @@ earlier version, which they reproduce. `combined_p_and_p0p1_v3.R`, `prepare_powe
 `multiseed_final_v3.R` evaluate the first part of `prepare_data_v3.R` when they run. `combined_p_and_p0p1_v3.R` ran before
 the `COMBINE` switch was added to `prepare_data_v3.R`; at its default (`simes`) the switch changes nothing, and the p0 and
 p1 tests do not depend on it. Its output folder (`data_v3_E80_nofloor_reads5/diag_tail`) was linked into the folder of the
-final summaries (`data_v3_E80_nofloor_reads5_fishersidak/diag_tail`), which Extended Data Fig. 2C and Supplementary Table
-2c read. Scripts that only draw the figures or format the Supplementary Tables are not included.
+final summaries (`data_v3_E80_nofloor_reads5_fishersidak/diag_tail`), which Figure S2C and Table
+S2C read. Scripts that only draw the figures or format the supplemental tables are not included.
 
 `run.sh` lists the commands in the order they were run (paths of the original runs).
 
@@ -61,9 +61,9 @@ final summaries (`data_v3_E80_nofloor_reads5_fishersidak/diag_tail`), which Exte
 
 | file | what it does | inputs → outputs |
 |---|---|---|
-| `gamlss_check/prep_pilot.R` | Caches the pilot tissue inputs that the gamlss equivalence check reads (Supplementary Methods 2, check against gamlss). | v11 relative activity, genotype PCs, PEER factors, promoter lists → work/tissue/<T>.rds, results/stage0_prep_checks.tsv |
+| `gamlss_check/prep_pilot.R` | Caches the pilot tissue inputs that the gamlss equivalence check reads (Supplemental methods 2, check against gamlss). | v11 relative activity, genotype PCs, PEER factors, promoter lists → work/tissue/<T>.rds, results/stage0_prep_checks.tsv |
 | `gamlss_check/equiv_test.R` | Checks the BOHR engine against gamlss refits (null, full, reduced models) on real and simulated data. | work/tissue/<T>.rds (pilot cache), v9 VCF → results/<OUTSUB>/{equiv_summary.txt, equiv_models.tsv, equiv_lrt.tsv} |
-| `gamlss_check/bohr2_engine.stage1b.R` | Holds the BOHR engine version that ran the gamlss equivalence check of Supplementary Methods 2 (before amendment 4). | sourced as code/bohr2_engine.R by equiv_test.R in run 2 → results/stage1_equiv_run2/equiv_summary.txt |
+| `gamlss_check/bohr2_engine.stage1b.R` | Holds the BOHR engine version that ran the gamlss equivalence check of Supplemental methods 2 (before amendment 4). | sourced as code/bohr2_engine.R by equiv_test.R in run 2 → results/stage1_equiv_run2/equiv_summary.txt |
 
 ## simulated_activity/ and simulated_rnaseq/
 
@@ -80,11 +80,11 @@ final summaries (`data_v3_E80_nofloor_reads5_fishersidak/diag_tail`), which Exte
 |---|---|---|
 | `benchmark/bohr2_sim.R` | Fits BOHR to every simulated promoter (power) or to 1,000 genotype permutations of the calibration set (calib); env SKIP_FRAC and SD_SKIP set the promoter skips. | args mode method dataset N out ncores [K]; env PERM_IDS, PERM_SEED_BASE, SKIP_FRAC, SD_SKIP; simulated data (datasets nothr2000, nf_b1, nf_b2) → results/e80_20261119/nofloor/<m1,b1,b2>/{power,calib*}/N<N>.rds |
 | `benchmark/baselines_v3.R` | Computes QTLtools' nominal tests in R (raw, --normal, RINT-first) on BOHR's samples and permutations; takes prepare_y() and load_sim() from bohr2_sim.R, so the same rules apply. | args mode method dataset N out; env PERM_IDS, PERM_SEED_BASE → results/e80_20261119/nofloor/baselines_<M1,M2b1,M2b2>{,_seed<K>}/{power,calib}/N<N>.rds |
-| `benchmark/combined_p_and_p0p1_v3.R` | Computes the per-promoter null FPR and QQ points of the BOHR p0 and p1 tests (Extended Data Fig. 2C, Supplementary Table 2c), and null tails of promoter-level combined P values. | permuted nulls (first part of prepare_data_v3.R; seed 1 for the E80 datasets) → data_v3_E80_nofloor_reads5/diag_tail/{p0p1_*,combined_p_*}.csv |
-| `benchmark/prepare_data_v3.R` | Builds the Fig. 2A–D Source Data: n_mid >= 5 filter, mirror de-duplication, gene-reads filter, F correction, the combined BOHR P (COMBINE), calibrated thresholds, power, FPR, QQ, effect recovery. | BOHR and QTLtools result rds, design tables, recal_att_f.RData and gene_reads.tsv (DATASET=E80_nofloor_reads5, COMBINE=fisher_sidak) → data_v3_E80_nofloor_reads5_fishersidak/{power,thresholds,fpr_perpromoter,qq,tail_*,effect}.csv |
-| `benchmark/prepare_power_by_effect.R` | Per-promoter calls and power by simulated effect size at N = 300, from the same runs, tests and calibrated thresholds as Fig. 2A. | first part of prepare_data_v3.R, thresholds.csv → data_v3_E80_nofloor_reads5_fishersidak/power_by_effect_N300/{per_promoter.csv, power_by_effect_bin.csv, CHECKS.txt} |
-| `benchmark/prepare_power_by_OR.R` | Power by the per-allele odds ratio of the simulated effect (Fig. 2B, Supplementary Table 2f): replays the generators' parameters at each dosage and re-bins the per-promoter calls. | power_by_effect_N300/per_promoter.csv, ground truth and design tables (env OR_BINS) → power_by_OR_N300{,_lin5}/{per_promoter_OR.csv, power_by_OR_bin.csv, CHECKS.txt} |
-| `benchmark/multiseed_final_v3.R` | Computes lambda and tail ratios for each of five permutation sets and pooled (Supplementary Table 2b). | calibration results of sets 1-5 (via the first part of prepare_data_v3.R; env MS_DATASET, COMBINE) → data_v3_E80_nofloor_reads5_fishersidak/seed_replicates/final_stats/lambda_tail_by_seed.csv |
+| `benchmark/combined_p_and_p0p1_v3.R` | Computes the per-promoter null FPR and QQ points of the BOHR p0 and p1 tests (Figure S2C, Table S2C), and null tails of promoter-level combined P values. | permuted nulls (first part of prepare_data_v3.R; seed 1 for the E80 datasets) → data_v3_E80_nofloor_reads5/diag_tail/{p0p1_*,combined_p_*}.csv |
+| `benchmark/prepare_data_v3.R` | Builds the Figures 2A–2D source data: n_mid >= 5 filter, mirror de-duplication, gene-reads filter, F correction, the combined BOHR P (COMBINE), calibrated thresholds, power, FPR, QQ, effect recovery. | BOHR and QTLtools result rds, design tables, recal_att_f.RData and gene_reads.tsv (DATASET=E80_nofloor_reads5, COMBINE=fisher_sidak) → data_v3_E80_nofloor_reads5_fishersidak/{power,thresholds,fpr_perpromoter,qq,tail_*,effect}.csv |
+| `benchmark/prepare_power_by_effect.R` | Per-promoter calls and power by simulated effect size at N = 300, from the same runs, tests and calibrated thresholds as Figure 2A. | first part of prepare_data_v3.R, thresholds.csv → data_v3_E80_nofloor_reads5_fishersidak/power_by_effect_N300/{per_promoter.csv, power_by_effect_bin.csv, CHECKS.txt} |
+| `benchmark/prepare_power_by_OR.R` | Power by the per-allele odds ratio of the simulated effect (Figure 2B, Table S2F): replays the generators' parameters at each dosage and re-bins the per-promoter calls. | power_by_effect_N300/per_promoter.csv, ground truth and design tables (env OR_BINS) → power_by_OR_N300{,_lin5}/{per_promoter_OR.csv, power_by_OR_bin.csv, CHECKS.txt} |
+| `benchmark/multiseed_final_v3.R` | Computes lambda and tail ratios for each of five permutation sets and pooled (Table S2B). | calibration results of sets 1-5 (via the first part of prepare_data_v3.R; env MS_DATASET, COMBINE) → data_v3_E80_nofloor_reads5_fishersidak/seed_replicates/final_stats/lambda_tail_by_seed.csv |
 
 ## config/
 

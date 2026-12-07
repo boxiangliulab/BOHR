@@ -128,7 +128,7 @@
 #' @param chromosomes Optional vector of chromosome names; only promoters on
 #'   these chromosomes are mapped.
 #' @param min_genotype_count A variant is tested only when at least this many
-#'   of the promoter's samples carry each dosage (0, 1 and 2). Default 5 (SI
+#'   of the promoter's samples carry each dosage (0, 1 and 2). Default 5 (Supplemental methods
 #'   Section 2).
 #' @param min_n_mid A mu unit is estimable when the promoter has at least this
 #'   many intermediate samples. Default 80 (Methods Section 2).
@@ -139,16 +139,16 @@
 #'   `threshold`. Default 0.05 (Methods Section 2).
 #' @param acat_cap Cap each variant P value at \eqn{1 - 1/M}, for the \eqn{M}
 #'   tested variants of the window, before ACAT (see [acat()]). Default `TRUE`,
-#'   as in the paper's analysis code (not stated in the Methods or SI).
+#'   as in the paper's analysis code (not stated in the Methods or Supplemental methods).
 #' @param mirror Apply the exact-mirror-pair rule. Default `TRUE` (Methods
-#'   Section 2; SI Section 2).
+#'   Section 2; Supplemental methods Section 2).
 #' @param mirror_tol Tolerance of \eqn{y_1 + y_2 = 1} for `interior_exact`
-#'   pairs. Default 1e-6 (SI Section 2).
+#'   pairs. Default 1e-6 (Supplemental methods Section 2).
 #' @param major_score Optional numeric vector named by promoter ID that picks
 #'   the canonical member of a mirror pair (see [mirror_pairs()]). Defaults to
 #'   the mean relative activity in `phenotype`: over all samples pooled across
 #'   tissues when `tissue` is given (the paper's rule: all samples of all 50
-#'   tissues, SI Section 2), otherwise over the tissue's samples.
+#'   tissues, Supplemental methods Section 2), otherwise over the tissue's samples.
 #' @param control Fitting rules, optimiser limits and the choice of the p0/p1
 #'   test, from [bohr_control()]; the defaults are the values of the BOHR
 #'   paper.
@@ -302,7 +302,7 @@ cis_one <- function(phenotype, G_all, V, prom, covariates, major_score, opt, t0,
   rownames(Z) <- samples
   C_all <- make_design(Z)
   ## covariate count (author 2026-11-10): warn, never drop; the paper kept at most one covariate per 30 donors where
-  ## possible (SI Section 4: K = max(0, min(K0, floor(n/30) - 5)) PEER factors plus 5 genotype PCs)
+  ## possible (Supplemental methods Section 4: K = max(0, min(K0, floor(n/30) - 5)) PEER factors plus 5 genotype PCs)
   if (ncol(Z) > floor(length(samples) / 30))
     warning(sprintf(paste0("%s%d covariates for %d samples: more than floor(n/30) = %d. Consider fewer covariates (for example fewer hidden ",
                            "factors). The BOHR paper kept at most one covariate per 30 donors where possible. Nothing was dropped."),

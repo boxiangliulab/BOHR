@@ -5,7 +5,7 @@
 ## tested in v3c (the set 122a uses) gets its TSS-element lookup. Rule, cCRE file and window are unchanged (TSS +-200 bp, the
 ## overlapping cCRE closest to the TSS). Outputs go to a NEW folder; the old data/alltested_tss_elements.tsv is not touched.
 ## Output: <B1>/data/alltested_tss_elements_v3c.tsv, <B1>/data/zscore_accessions_alltested_v3c.txt
-## (both linked into the Fig. 5 stage folder, in/fig5_v3data, under the names 122a reads).
+## (both linked into the Figure 5 stage folder, in/fig5_v3data, under the names 122a reads).
 suppressPackageStartupMessages(library(data.table)); setDTthreads(8)
 B1 <- "/home/e1327989/project/GTEx/TATA_Enhancer/Figure5_rerun_v4/b1_tss_elements_v3c_20261113"
 FZ <- "/home/e1327989/project/GTEx/QTL_figure/rerun_v2/results/final_nogate_v3c/freeze"

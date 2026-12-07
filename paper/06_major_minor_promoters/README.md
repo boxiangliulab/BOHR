@@ -1,9 +1,9 @@
 # Major and minor promoters
 
-**Methods §9; Supplementary Methods §9.** In genes with two tested promoters, the promoter with the higher mean usage
+**Methods §9; Supplemental methods §9.** In genes with two tested promoters, the promoter with the higher mean usage
 pooled over tissues is the major one (in genes with three or more, the highest-usage promoter; the rest are minor).
 The analysis asks which promoter's absolute activity each signal changes, how that relates to the GTEx eQTL of the gene,
-and how ENCODE chromatin marks differ at major and minor TSSs (Fig. 5, Extended Data Fig. 5, Supplementary Table 6).
+and how ENCODE chromatin marks differ at major and minor TSSs (Figures 5 and S5, Table S6).
 
 **Run order.** In the final run:
 1. `encode/187a_alltested_tss_elements_v3c.R` (the TSS cCRE of every promoter tested in units v3c) →
@@ -19,9 +19,9 @@ and how ENCODE chromatin marks differ at major and minor TSSs (Fig. 5, Extended 
    (roles and GTEx eQTL direction) → `73b_B1v2_partner_conditional.R` (own, partner and gene-output absolute activity on
    dosage) → `74b_B1v2_patterns.R` (which promoter changes) → `97_I_continuous_effects.R` (μ/boundary signal pairs on the
    same promoter, read by 101) → `101_K_overlap_multi_location.R` (per-signal pattern table) → `104_M_genotype_usage.R`
-   (genotype-group usage states). Chromatin: `122a_tissue_matched_chromatin_v4.R` → `132_marks_by_usage_role.R` (Extended Data Fig. 5D),
-   `134_major_minor_pooled_chromatin.R` (Fig. 5A) and `184_fig5a_major_minor_pvalues.R` (its P values). Example loci:
-   `124_example_candidates_eqtl.R`, `124b_…` and `124c_…` rank candidates by fixed rules (Fig. 5F–H).
+   (genotype-group usage states). Chromatin: `122a_tissue_matched_chromatin_v4.R` → `132_marks_by_usage_role.R` (Figure S5D),
+   `134_major_minor_pooled_chromatin.R` (Figure 5A) and `184_fig5a_major_minor_pvalues.R` (its P values). Example loci:
+   `124_example_candidates_eqtl.R`, `124b_…` and `124c_…` rank candidates by fixed rules (Figures 5F–5H).
 5. `stage_v6c/101_K_overlap_multi_location.R` in the second stage folder, with the major promoter of genes with three or
    more promoters set by usage pooled over tissues (the paper's rule), with the stage's `00_helpers.R` and `122a`.
 
@@ -105,12 +105,12 @@ asserts B = 2,000 and the seed of 122a and 134. These hold in the final run.
 | `stage_v6/74b_B1v2_patterns.R` | Codes which promoter's activity changes with each retained signal (minor only, major only, both, neither), oriented to the allele raising the minor promoter. | B1v2_fits, A2_signal_eqtl, A2_splice_region_by_signal, A1_signal_location, delivery v6 signals, promoter_flags → B1v2_multipromoter/B1v2_signal_patterns.tsv.gz |
 | `stage_v6/97_I_continuous_effects.R` | Finds μ/boundary signal pairs on the same switching promoter (read by 101) and fits linear share effects. | B1v2_fits, B1v2_signal_patterns, A1_within_unit_pairs, delivery v6 signals, absolute activity, freeze, VCF → I_continuous_effects/I1_F2_pairs.tsv.gz, I1/I2 tables |
 | `stage_v6/101_K_overlap_multi_location.R` | Builds the per-signal pattern table (two-promoter and >= 3-promoter frames, shared-lead flags); >= 3-promoter genes still use the usage < 0.5 rule here. | B1v2_signal_patterns, A1_signal_location, delivery v6 signals and genotype_pheno_proxies, Promoter_info_filter_5, I1_F2_pairs → K_overlap_multi_location/K_signals.tsv.gz, K3_* |
-| `stage_v6/104_M_genotype_usage.R` | Computes per-signal genotype-group states of the minor promoter (unused, exclusive, interior usage) that Fig. 5C and Supplementary Table 6e average. | delivery v6 genotype_pheno and signals_pe_moments, B1v2_signal_patterns, K_signals, A1, absolute activity, freeze, VCF → M_genotype_usage/M1_signal_genotype_states.tsv.gz and M1/M2 summaries |
-| `stage_v6/122a_tissue_matched_chromatin_v4.R` | Matches ENCODE biosamples to GTEx tissues and calls DNase, H3K27ac and H3K4me3 at each tested TSS (Fig. 5A); 129, 132 and 134 evaluate its lines 1-83. | SCREEN Z-score matrices and TSS elements (fig5_v3data), units v3c (freeze_v3c) → PROMOTER_LEVEL_v4/28v4_tissue_matched_tss_chromatin.tsv, 28v4_tissue_map_used.tsv; objects MAP, MAPb, TP, state_for |
-| `stage_v6/132_marks_by_usage_role.R` | Computes the share of matched ENCODE samples with each mark at major and minor TSSs by puQTL class (Extended Data Fig. 5D, Supplementary Table 6c). | 122a objects (lines 1-83 evaluated), mirror_pairs → PROMOTER_LEVEL_v4/132_marks_by_usage_role.tsv |
-| `stage_v6/134_major_minor_pooled_chromatin.R` | Computes DNase, H3K27ac and H3K4me3 shares and TSS states at major versus minor promoters with gene-bootstrap CIs (Fig. 5A, Supplementary Table 6b). | 122a objects (lines 1-83 evaluated), mirror_pairs → PROMOTER_LEVEL_v4/134_major_minor_pooled_chromatin.tsv |
-| `stage_v6/184_fig5a_major_minor_pvalues.R` | Computes the P values of the major-versus-minor chromatin comparison of Fig. 5A (gene-clustered bootstrap and Welch test). | 134 objects (evaluated up to its bootstrap function) → PROMOTER_LEVEL_v4/184_fig5a_major_minor_pvalues.tsv |
-| `stage_v6/124_example_candidates_eqtl.R` | Ranks example-locus candidates for Fig. 5F–H and Supplementary Table 6f (rules h, i and j of the script) with each lead's gene-output P and GTEx v11 eQTL P. | K_signals, A1, B1v2_signal_patterns, proxies_pertype, GTEx eQTL subset, absolute activity, freeze, VCF → FIG5_example_candidates_v4/candidates_v4_eqtl.tsv, contact sheets |
+| `stage_v6/104_M_genotype_usage.R` | Computes per-signal genotype-group states of the minor promoter (unused, exclusive, interior usage) that Figure 5C and Table S6E average. | delivery v6 genotype_pheno and signals_pe_moments, B1v2_signal_patterns, K_signals, A1, absolute activity, freeze, VCF → M_genotype_usage/M1_signal_genotype_states.tsv.gz and M1/M2 summaries |
+| `stage_v6/122a_tissue_matched_chromatin_v4.R` | Matches ENCODE biosamples to GTEx tissues and calls DNase, H3K27ac and H3K4me3 at each tested TSS (Figure 5A); 129, 132 and 134 evaluate its lines 1-83. | SCREEN Z-score matrices and TSS elements (fig5_v3data), units v3c (freeze_v3c) → PROMOTER_LEVEL_v4/28v4_tissue_matched_tss_chromatin.tsv, 28v4_tissue_map_used.tsv; objects MAP, MAPb, TP, state_for |
+| `stage_v6/132_marks_by_usage_role.R` | Computes the share of matched ENCODE samples with each mark at major and minor TSSs by puQTL class (Figure S5D, Table S6C). | 122a objects (lines 1-83 evaluated), mirror_pairs → PROMOTER_LEVEL_v4/132_marks_by_usage_role.tsv |
+| `stage_v6/134_major_minor_pooled_chromatin.R` | Computes DNase, H3K27ac and H3K4me3 shares and TSS states at major versus minor promoters with gene-bootstrap CIs (Figure 5A, Table S6B). | 122a objects (lines 1-83 evaluated), mirror_pairs → PROMOTER_LEVEL_v4/134_major_minor_pooled_chromatin.tsv |
+| `stage_v6/184_fig5a_major_minor_pvalues.R` | Computes the P values of the major-versus-minor chromatin comparison of Figure 5A (gene-clustered bootstrap and Welch test). | 134 objects (evaluated up to its bootstrap function) → PROMOTER_LEVEL_v4/184_fig5a_major_minor_pvalues.tsv |
+| `stage_v6/124_example_candidates_eqtl.R` | Ranks example-locus candidates for Figures 5F–5H and Table S6F (rules h, i and j of the script) with each lead's gene-output P and GTEx v11 eQTL P. | K_signals, A1, B1v2_signal_patterns, proxies_pertype, GTEx eQTL subset, absolute activity, freeze, VCF → FIG5_example_candidates_v4/candidates_v4_eqtl.tsv, contact sheets |
 | `stage_v6/124b_example_i_minor_on.R` | Ranks μ major-only example candidates (rule i) with the minor promoter active in at least 80% of donors. | as 124 → FIG5_example_candidates_v4/candidates_v4_eqtl_i_minor_on.tsv |
 | `stage_v6/124c_example_j_strong.R` | Ranks μ redistribution example candidates (rule j) with larger opposite effects, with gene-output and GTEx eQTL P. | as 124 → FIG5_example_candidates_v4/candidates_v4_eqtl_j_strong.tsv |
 
@@ -119,8 +119,8 @@ asserts B = 2,000 and the seed of 122a and 134. These hold in the final run.
 | file | what it does | inputs → outputs |
 |---|---|---|
 | `stage_v6c/00_helpers.R` | Sets the stage paths and the shared helpers for the stage-v6c scripts (same code as the stage-v6 helpers). | F5S stage folder → IN, OUTROOT, ratio_table(), boot_weights(), fr() |
-| `stage_v6c/101_K_overlap_multi_location.R` | Builds the per-signal pattern table with the major promoter of genes with >= 3 tested promoters set by usage pooled over tissues (Fig. 5B, Supplementary Table 6d). | as stage_v6/101, plus freeze activity matrices and mirror_pairs (pooled-usage check) → K_overlap_multi_location/K_signals.tsv.gz, K2_pooled_major_three_plus.tsv.gz |
-| `stage_v6c/122a_tissue_matched_chromatin_v4.R` | Provides the ENCODE biosample map and TSS mark matrices (lines 1-83) for Supplementary Table 6a; staged in `code/` of the v6c stage. | fig5_v3data, freeze_v3c units → objects MAP, MAPb, TP, state_for (in memory) |
+| `stage_v6c/101_K_overlap_multi_location.R` | Builds the per-signal pattern table with the major promoter of genes with >= 3 tested promoters set by usage pooled over tissues (Figure 5B, Table S6D). | as stage_v6/101, plus freeze activity matrices and mirror_pairs (pooled-usage check) → K_overlap_multi_location/K_signals.tsv.gz, K2_pooled_major_three_plus.tsv.gz |
+| `stage_v6c/122a_tissue_matched_chromatin_v4.R` | Provides the ENCODE biosample map and TSS mark matrices (lines 1-83) for Table S6A; staged in `code/` of the v6c stage. | fig5_v3data, freeze_v3c units → objects MAP, MAPb, TP, state_for (in memory) |
 
 ## config/
 

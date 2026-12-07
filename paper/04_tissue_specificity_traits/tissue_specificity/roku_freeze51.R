@@ -1,4 +1,4 @@
-## Tissue specificity (Fig. 3A,B; Supplementary Tables 3g,h): one mean per promoter and tissue, ROKU calls and the 0.10
+## Tissue specificity (Figures 3A and 3B; Tables S3G and S3H): one mean per promoter and tissue, ROKU calls and the 0.10
 ## effect filter, with the tissue means taken over the GTEx v11 analysis-freeze samples (SMAFRZE = RNASEQ) of the
 ## genotyped donors. The paper uses the run freeze56 (56 tissues). The steps are those of the earlier run on all samples:
 ## BOHR::tissue_means() on the no-floor relative activity of the genotyped donors -> TCC::ROKU(upper.limit = 0.25,

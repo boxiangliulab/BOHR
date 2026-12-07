@@ -95,7 +95,7 @@ Rscript ld/ld_v3.R
 #    the tables were then copied to the lab root rerun_r5e80; the lead-signal flag (delivery v7, lab)
 Rscript conditional/fig5_delivery_v7.R
 
-# 6. QTLtools comparison (Fig. 2E, 2F; Supplementary Tables 2d, 2e), on the lab cluster, root of the final run.
+# 6. QTLtools comparison (Figures 2E and 2F; Tables S2D and S2E), on the lab cluster, root of the final run.
 #    The perm1 and perm2 maps were drawn by qtltools_comparison/make_perm_maps_freeze_extra.R in the earlier run and reused.
 export BOHR2_ROOT=$NF/GTEx/QTL_figure/rerun_v4 BOHR2_CODE=$NF/GTEx/QTL_figure/rerun_v4/code BOHR2_GTEX=$NF/GTEx BOHR2_VCF=$NF/GTEx/Rawdata/v9_vcf_MAF_0.05
 #    6a. QTLtools inputs, QTLtools v1.2 on all variants and all donors, and the comparison units
@@ -105,7 +105,7 @@ for T in $TISSUES; do ARMS='real perm0 perm1 perm2' Rscript qtltools_comparison/
 #    QTLtools cis --vcf v9_vcf_MAF_0.05/chr$c.vcf.gz --bed inputs/$T.$arm.$kind.bed.gz --cov inputs/$T.$arm.cov.txt \
 #      --permute 1000 --window 500000 --seed 123 [--normal] --region chr$c --out results/$mode/$T/prm.$arm.chr$c.txt --silent
 FIG2E_TIS=ALL Rscript qtltools_comparison/fig2e_deliver_freeze_v3m_pairs.R
-#    6b. the units of Fig. 2E under the final promoter rules (reads promoter_depth_v4.tsv.gz of units/compare_units.R)
+#    6b. the units of Figure 2E under the final promoter rules (reads promoter_depth_v4.tsv.gz of units/compare_units.R)
 Rscript qtltools_comparison/fig2e_r5e80_units.R 14
 #    6c. QTLtools on the promoter-variant pairs that BOHR tested. Version argument v4 = the final run. One lab job per tissue
 #        and arm (14-16 cores; EXACT_TMP = a node-local folder; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1),
@@ -124,7 +124,7 @@ for T in $EXACT31; do for ARM in perm1 perm2; do Rscript qtltools_comparison/exa
 for T in $TISSUES; do Rscript qtltools_comparison/keep_qtltools.R v4 "$T" real 14; done
 for T in $TISSUES; do for ARM in real perm0 perm1 perm2; do Rscript qtltools_comparison/pairs_qtltools.R v4 "$T" $ARM 14; done; done
 for T in $TISSUES; do for ARM in real perm0 perm1 perm2; do Rscript qtltools_comparison/fill_qtltools.R v4 "$T" $ARM 14; done; done
-#    6d. BOHR's calls, the classes of Fig. 2E and the permuted calls of Fig. 2F
+#    6d. BOHR's calls, the classes of Figure 2E and the permuted calls of Figure 2F
 UNIT_MODE=merge_all Rscript qtltools_comparison/class_calib.R v4 6
 R_DATATABLE_NUM_THREADS=1 Rscript qtltools_comparison/dd2_arms_units.R 3
 PART=sidak R_DATATABLE_NUM_THREADS=1 Rscript qtltools_comparison/dd11_fisher_rules.R 3

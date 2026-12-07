@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-### Source Data v3 for Figure 2. No filtering in the simulation (no generation thresholds, no
+### source data v3 for Figure 2. No filtering in the simulation (no generation thresholds, no
 ### eligibility/unit rules -- no BH is involved; every existing unit is tested); the linear comparators are the three
 ### QTLtools modes computed on the SAME samples and the SAME pre-drawn permutations as BOHR (newmethod_bohr2/scripts/baselines_v3.R):
 ###   RINTfirst (GTEx order, z = qnorm((rank - 0.5)/n)), raw (QTLtools default), normal (QTLtools --normal, max(rank));
@@ -33,7 +33,7 @@ stopifnot(SEEDTAG == "" || DATASET %in% c("nothr", "nothr_realjunc", "E80_nofloo
 ## COMBINE: the promoter-level BOHR P of panels A-C, ED 2B and the
 ## power-by-effect tables. "simes" (default; the earlier runs): Simes over the SNP's μ, p0 and p1 tests. "fisher": Fisher's combination of the
 ## μ part and the 0/1 part (0/1 part = the smaller of the p0 / p1 P values x the number of 0/1 tests; the one part when only one exists), the rule of
-## the Fisher version of Fig. 2E. The column keeps the name BOHR_simes so every downstream script runs unchanged; output folder data_v3_<DATASET>_fisher.
+## the Fisher version of Figure 2E. The column keeps the name BOHR_simes so every downstream script runs unchanged; output folder data_v3_<DATASET>_fisher.
 ## "fisher_sidak" (the final runs): the same Fisher combination with the Šidák 0/1 part, 1 - (1 - smaller P)^k, in place of
 ## k x smaller P (Bonferroni); output folder data_v3_<DATASET>_fishersidak. "simes" and "fisher" are unchanged.
 COMBINE <- Sys.getenv("COMBINE", "simes"); stopifnot(COMBINE %in% c("simes", "fisher", "fisher_sidak")); CSFX <- c(simes = "", fisher = "_fisher", fisher_sidak = "_fishersidak")[[COMBINE]]
@@ -103,7 +103,7 @@ NUL <- rbindlist(lapply(SRC, function(src) rbindlist(lapply(Ns, function(NN) {
              cov_RINTfirst = r$cov_rintfirst, cov_raw = r$cov_raw, cov_normal = r$cov_normal, boundary_share = r$boundary_share) }), fill = TRUE)), fill = TRUE)
 NUL[, BOHR_any := pmin(BOHR, BOHR_p0, BOHR_p1, na.rm = TRUE)]
 ## Promoter-level BOHR p for panels a-c: Simes over the promoter's existing tests for the
-## SNP (mu-F, p0 Firth, p1 Firth) = the cross-layer rule of Fig 2e. min p ("BOHR_any") is kept only for the record (not a p-value).
+## SNP (mu-F, p0 Firth, p1 Firth) = the cross-layer rule of Figure 2E. min p ("BOHR_any") is kept only for the record (not a p-value).
 simes3 <- function(a, b, c) { L <- data.table(r = rep(seq_along(a), 3), p = c(a, b, c))[!is.na(p)]; setorder(L, r, p)
   L[, `:=`(i = seq_len(.N), k = .N), by = r]; S <- L[, .(s = min(k * p / i)), by = r]
   out <- rep(NA_real_, length(a)); out[S$r] <- pmin(S$s, 1); out }

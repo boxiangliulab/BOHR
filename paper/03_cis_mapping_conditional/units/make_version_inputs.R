@@ -11,7 +11,7 @@
 ##   units_new_topup.tsv.gz         significant only after the re-BH: need the conditional run and coloc (top-up)
 ##   units_lost.tsv.gz              significant before, kept, not significant after the re-BH
 ##   signals_keep.tsv.gz            delivery v7 signals of units_keep: tissue, promoter, type, k
-##   fig2e/                         Fig. 2E tables rebuilt with the logic of fig2e_deliver_freeze_v3m_pairs.R on the kept
+##   fig2e/                         Figure 2E tables rebuilt with the logic of fig2e_deliver_freeze_v3m_pairs.R on the kept
 ##                                  promoters (bohr/, qtltools/<mode>/, counts.tsv, counts_display.tsv)
 ##   summary.tsv
 ## Aggregates and identifiers only. Usage: Rscript make_version_inputs.R
@@ -40,7 +40,7 @@ excl_of <- function(v) { s <- copy(SH[[v$tree]]); s <- merge(s, info, by = "prom
   s[e | g, .(tissue, promoter, gene, reason = fifelse(e & g, "endpoint+gene_reads", fifelse(e, "endpoint", "gene_reads")),
              share0 = round(share0, 4), share1 = round(share1, 4), med_D)] }
 
-## Fig. 2E on the kept promoters (logic of fig2e_deliver_freeze_v3m_pairs.R)
+## Figure 2E on the kept promoters (logic of fig2e_deliver_freeze_v3m_pairs.R)
 fig2e_one <- function(tr, t, arm, ex, OUT) {
   U <- as.data.table(readRDS(file.path(TREE[[tr]], "results/final_nogate_v3m/freeze", paste(t, arm, "units.rds", sep = "."))))[dedup_drop == FALSE & estimable == TRUE & is.finite(p)]
   U <- U[!promoter %in% ex]
@@ -87,7 +87,7 @@ for (vn in names(VERS)) {
                      lost_after_rebh = sum(sig_old & kept & !sig_new), new_after_rebh = sum(!sig_old & sig_new), sig_after = sum(sig_new)), by = type]
   SUM[[paste0(vn, "_signals")]] <- data.table(version = vn, type = "signals", sig_before = nrow(S), removed_by_filter = nrow(S) - nrow(SK), kept_and_sig = nrow(SK),
                                               lost_after_rebh = NA, new_after_rebh = NA, sig_after = NA)
-  ## Fig. 2E
+  ## Figure 2E
   F2 <- file.path(OD, "fig2e"); for (d in c("bohr", paste0("qtltools/", MODES))) dir.create(file.path(F2, d), FALSE, TRUE)
   exl <- split(EX$promoter, EX$tissue)
   Rt <- rbindlist(mclapply(tis, function(t) rbindlist(lapply(ARMS, function(a) fig2e_one(tr, t, a, exl[[t]], F2))), mc.cores = 10))
@@ -101,7 +101,7 @@ for (vn in names(VERS)) {
   fwrite(D, file.path(F2, "counts_display.tsv"), sep = "\t")
   cat(vn, ": Fig. 2E real totals\n"); print(D[, .(real = sum(real), perm_mean = sum(perm_mean)), by = method]) }
 SM <- rbindlist(SUM, fill = TRUE); fwrite(SM, file.path(OUTR, "summary.tsv"), sep = "\t"); options(width = 200); print(SM)
-## check: Fig. 2E totals equal the filter-only computation (fig2e_variants.R: E80 paper / v4, G5E80 v4)
+## check: Figure 2E totals equal the filter-only computation (fig2e_variants.R: E80 paper / v4, G5E80 v4)
 FV <- fread(file.path(C, "out/fig2e_variants/fig2e_variants.tsv"))
 for (x in list(c("paper_E80", "E80", "paper"), c("nofloor_E80", "E80", "v4"), c("nofloor_reads5_E80", "G5E80", "v4"))) {
   D <- fread(file.path(OUTR, x[1], "fig2e/counts_display.tsv"))

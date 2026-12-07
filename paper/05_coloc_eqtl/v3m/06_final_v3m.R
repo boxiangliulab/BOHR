@@ -4,7 +4,7 @@
 ##   new rows    : eGene -> best call over its clumped eQTL-lead pairs (H4 > H3 > H1 > H2 > H0 > ambiguous; ties -> strongest
 ##                 lead); no tested pair -> different locus if every pair is disjoint, else not assessable / no eQTL rows.
 ##                 non-eGene -> the GTEx top-variant run. call_200kb is NA for new rows (no +-200 kb run).
-## Gene x tissue classes and the Fig. 4e tables as in step 8. Comparisons with final_clump (mirror v2).
+## Gene x tissue classes and the Figure 4E tables as in step 8. Comparisons with final_clump (mirror v2).
 ## Output: results/coloc_eqtl_v3m/final_clump_v3m/
 suppressPackageStartupMessages(library(data.table))
 R2 <- "/projects/group/bliu/e1327989/GTEx/QTL_figure/rerun_v2"; O <- file.path(R2, "results/coloc_eqtl_v3m"); LW <- file.path(R2, "results/coloc_eqtl_ldwin")
@@ -84,7 +84,7 @@ FL <- merge(F, G[, .(tissue, gene_base, gene_class_fig4e = as.character(fig4e), 
 FL[, `:=`(puqtl_specific_H1 = call == "puQTL-specific (H1)", different_locus = call == DLS)]
 setcolorder(FL, c(front, setdiff(names(FL), front))); setorder(FL, tissue, promoter, type, k)
 fwrite(FL[, !"cc"], file.path(FO, "coloc_eqtl_signals_flags.tsv.gz"), sep = "\t")
-## Fig. 4e tables
+## Figure 4E tables
 CT <- merge(G0[, .(N_mirror_v2 = .N), by = .(class = fig4e)], G[, .(N_mirror_v3 = .N), by = .(class = fig4e)], by = "class", all = TRUE)
 CT <- CT[order(factor(class, levels = F4))]; CT[, pct_mirror_v3 := round(100 * N_mirror_v3 / sum(N_mirror_v3), 1)]
 fwrite(CT, file.path(FO, "panel_e_counts.tsv"), sep = "\t")

@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 ## The trait tests of the final version, r5e80 (no junction floor; gene median reads >= 5 for the association tests;
-## endpoint skip at 80%), for Fig. 3C-F, Extended Data Fig. 3B and Supplementary Tables 3b-f.
+## endpoint skip at 80%), for Figures 3C–3F and S3B and Tables S3B–S3F.
 ## The rule is that of the earlier draft run (endpoint80_20261118/e80_01_traits.R, version nofloor_reads5_E80), unchanged:
 ##   E80:    a (tissue, trait, promoter) is skipped when p0_raw >= 0.80 or p1_raw >= 0.80 (shares of 0 / 1 before endpoint deletion,
 ##           as stored by run_trait.R); all its units go.
