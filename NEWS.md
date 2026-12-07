@@ -1,3 +1,9 @@
+# BOHR 0.1.4
+
+* Documentation only. Figure, table and section labels in comments, help pages and READMEs now read as in the
+  submitted paper (Figures S1–S6, Tables S1–S9, Supplemental methods); `paper/MANIFEST.tsv` has the new md5s.
+* No code changed outside comments: package code, defaults and the `paper/` scripts run as in 0.1.3.
+
 # BOHR 0.1.3
 
 * `paper/` now holds the analysis code of the final version of the paper: the run without a junction-read floor,
