@@ -1,6 +1,6 @@
 ## 72_A2_eqtl_direction.R -- SNP-level regulatory routes, A2: gene-level consequence of each signal.
 ## (a) Direction: does the allele that raises the usage of the signal's promoter raise or lower total gene expression?
-##     eQTL = GTEx v11 all-pairs (rows cut by the Figure 4e coloc step: genes of the signals, variants within the signal
+##     eQTL = GTEx v11 all-pairs (rows cut by the Fig. 4e coloc step: genes of the signals, variants within the signal
 ##     windows; eqtl_subset/<tissue>.tsv.gz). Lead used when present, otherwise the best r2 >= 0.8 proxy; the proxy's slope
 ##     is put on the lead's ALT allele by the sign of r (PLINK r, ALT dosages).
 ##     Usage direction of a signal = sign of its own-type estimate: mu: sign(mu_est) (interior mean, logit); p0: -sign(nu_est)

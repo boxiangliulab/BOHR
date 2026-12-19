@@ -1,7 +1,7 @@
-## class_calib.R: BOHR's and QTLtools' calls per unit, by the part of BOHR's model that is significant (Figure 2E).
-## Figure 2E uses UNIT_MODE=merge_all: the unit map, the real-arm calls of scheme B (B_bh), column near and the no-fill QTLtools calls.
+## class_calib.R: BOHR's and QTLtools' calls per unit, by the part of BOHR's model that is significant (Fig. 2e).
+## Fig. 2e uses UNIT_MODE=merge_all: the unit map, the real-arm calls of scheme B (B_bh), column near and the no-fill QTLtools calls.
 ## BOHR's discoveries two ways, each at BH 5% and at a permutation-matched FDR of 5%, per tissue:
-##   S (the earlier Figure 2E rule): unit P = Simes over the unit's component tests; a unit is a discovery by its unit P; its class = the
+##   S (the earlier Fig. 2e rule): unit P = Simes over the unit's component tests; a unit is a discovery by its unit P; its class = the
 ##       components that pass BH inside the unit at the unit-level level (Benjamini-Bogomolov: 0.05 R / m for BH, the unit P
 ##       threshold for the matched set);
 ##   D (direct): every component test (mu, p0, p1 of every unit) is a hypothesis of its own; a component is significant by
@@ -17,7 +17,7 @@
 ## UNIT_MODE: a pair of promoters whose 0/1
 ## pattern is an exact mirror but whose interior values are not ("partial pair") shares one boundary test in BOHR (kept at one
 ## promoter, dropped at the other as a duplicate), while QTLtools tests both promoters and sees the same switch twice.
-##   base  = as the earlier Figure 2E rule: only pairs exact in both parts are one unit; a partial pair stays two units;
+##   base  = as the earlier Fig. 2e rule: only pairs exact in both parts are one unit; a partial pair stays two units;
 ##   merge = a partial pair is one unit as well (BOHR: all its primary tests; QTLtools: the smaller P of its promoters);
 ##   drop  = the promoters of partial pairs are left out for both methods;
 ##   droppairs = every promoter of an exact or partial pair is left out (single promoters only).
@@ -29,7 +29,7 @@
 ##   (none)   = only BOHR's estimable component tests count;
 ##   _all     = every component test BOHR computed counts (finite P, not a dropped duplicate), estimable or not;
 ##   _dropne  = units with a computed test that is not estimable are left out for both methods.
-## The units are those of Figure 2E in every case (at least one estimable test), the promoters QTLtools was run on.
+## The units are those of Fig. 2e in every case (at least one estimable test), the promoters QTLtools was run on.
 ## Usage: Rscript class_calib.R <v4|paper> <ncores>
 suppressPackageStartupMessages({ library(data.table); library(parallel) })
 a <- commandArgs(TRUE); ver <- a[1]; NC <- as.integer(a[2]); if (is.na(NC)) NC <- 4
@@ -49,15 +49,15 @@ thr_m <- function(pr, pp) { if (!length(pp)) return(NA_real_); s <- sort(pr); V 
 cls <- function(ty) if (!length(ty)) NA_character_ else if (all(ty == "mu")) "mu only" else if (!any(ty == "mu")) "p0/p1 only" else "both"
 one <- function(t) { keep <- X[tissue == t, unit]
   CA <- lapply(setNames(ARMS, ARMS), function(arm) { U <- as.data.table(readRDS(file.path(V2, "results/final_nogate_v3m/freeze", paste(t, arm, "units.rds", sep = "."))))[dedup_drop == FALSE & is.finite(p)]; if (EM == "est") U <- U[estimable == TRUE]
-    U[, unit0 := fifelse(boundary_exact %in% TRUE & interior_exact %in% TRUE, mirror_pair_id, promoter)]; U <- U[unit0 %in% keep]            # the units of Fig. 2E
+    U[, unit0 := fifelse(boundary_exact %in% TRUE & interior_exact %in% TRUE, mirror_pair_id, promoter)]; U <- U[unit0 %in% keep]            # the units of Fig. 2e
     U[, partial := boundary_exact %in% TRUE & !(interior_exact %in% TRUE)]                                                                  # exact in the 0/1 pattern only
     if (UM == "drop") U <- U[partial == FALSE]; if (UM == "droppairs") U <- U[!(boundary_exact %in% TRUE | interior_exact %in% TRUE)]
     U[, unit := if (UM == "merge") fifelse(partial, mirror_pair_id, unit0) else unit0]; U[, .(unit, unit0, promoter, type, p, gene, partial, estimable)] })
-  CA <- lapply(CA, function(d) d[unit %in% d[estimable == TRUE, unit]])                    # the units of Fig. 2E: at least one estimable test
+  CA <- lapply(CA, function(d) d[unit %in% d[estimable == TRUE, unit]])                    # the units of Fig. 2e: at least one estimable test
   n_ne <- uniqueN(CA$real[estimable == FALSE, unit]); if (EM == "dropne") { ne <- unique(CA$real[estimable == FALSE, unit]); CA <- lapply(CA, function(d) d[!unit %in% ne]) }
   SA <- lapply(CA, function(d) d[, .(p = simes(p)), by = unit]); m <- nrow(SA$real)
   b <- fr(file.path(V2, "results/fig2e_freeze_v3m/bohr", paste0(t, ".real.tsv.gz")), select = c("promoter", "p_simes", "promoters_in_unit")); setnames(b, c("unit", "p_stored", "piu")); b <- b[unit %in% keep]
-  if (UMF == "base") { ck <- merge(SA$real, b, by = "unit"); stopifnot(nrow(ck) == m, nrow(b) == m, max(abs(ck$p - ck$p_stored) / pmax(ck$p_stored, 1e-300)) < 1e-6) }       # the unit P of Fig. 2E, reproduced
+  if (UMF == "base") { ck <- merge(SA$real, b, by = "unit"); stopifnot(nrow(ck) == m, nrow(b) == m, max(abs(ck$p - ck$p_stored) / pmax(ck$p_stored, 1e-300)) < 1e-6) }       # the unit P of Fig. 2e, reproduced
   um0 <- b[, .(promoter = unlist(strsplit(piu, ";", fixed = TRUE))), by = .(unit0 = unit)]; um <- unique(merge(um0, unique(CA$real[, .(unit0, unit)]), by = "unit0")[, .(unit, promoter)])   # promoters QTLtools tests for the unit
   ui <- CA$real[, .(gene = gene[1], partial = any(partial), unit0s = uniqueN(unit0)), by = unit]; ui <- merge(ui, merge(unique(CA$real[, .(unit, unit0)]), X[tissue == t, .(unit0 = unit, med_D)], by = "unit0")[, .(med_D = max(med_D)), by = unit], by = "unit")
   ## thresholds

@@ -1,3 +1,13 @@
+# BOHR (development version)
+
+* Documentation only. `README.md` gives the system requirements, an installation guide with the typical install
+  time, a demo with its expected output and run time, and instructions for use; the sentence on the private
+  repository is gone.
+* Figure, table and section labels in comments, help pages and READMEs now read as in the current version of the
+  paper (Fig. 4e, Extended Data Figs. 1–6, Supplementary Tables 1–9, Supplementary Methods); `paper/MANIFEST.tsv` has
+  the new md5s.
+* No code changed outside comments: package code, defaults and the `paper/` scripts run as in 0.1.3.
+
 # BOHR 0.1.4
 
 * Documentation only. Figure, table and section labels in comments, help pages and READMEs now read as in the
