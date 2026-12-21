@@ -1,4 +1,4 @@
-# BOHR (development version)
+# BOHR 0.1.5
 
 * Documentation only. `README.md` gives the system requirements, an installation guide with the typical install
   time, a demo with its expected output and run time, and instructions for use; the sentence on the private
